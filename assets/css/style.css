@@ -145,8 +145,32 @@ abbr[title] {
   justify-content: center;
   flex-direction: column;
   text-align: center;
-  margin: auto;
 }
+
+/* <-- 뉴모피즘(Neumorphism) 스타일 --> */
+
+.image-frame {
+  width: 100px;
+  height: 100px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow:
+    8px 8px 16px #bebebe,
+    -8px -8px 16px #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: box-shadow 0.2s;
+  margin: 0 auto 24px auto;
+}
+.image-frame img {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+  border-radius: 12px;
+  background: transparent;
+}
+/* <-- 뉴모피즘(Neumorphism) 스타일 --> */
 
 #education {
   background: #ffffff;
@@ -208,6 +232,13 @@ abbr[title] {
 #experience .fa,
 #awards .fa {
   font-size: 12px;
+}
+
+.btn .fa-sticky-note {
+  color: #fff !important;
+}
+.btn .fa-video-camera {
+  color: #fff !important;
 }
 
 #publications ol {
