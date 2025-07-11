@@ -236,6 +236,80 @@ h3 .location {
     background: transparent;
 }
 
+/* Logo image consistency */
+.image-frame img[alt="KAIST"],
+.image-frame img[alt="Seoul National University"],
+.image-frame img[alt="Purdue University"],
+.image-frame img[alt="Netmarble"],
+.image-frame img[alt="NAVER LABS"],
+.image-frame img[alt="FASOO"] {
+    width: 80px;
+    height: auto;
+    max-height: 80px;
+}
+
+/* Global pastel sky blue links */
+.link,
+#education a,
+#experience a,
+#publications a,
+#awards .link {
+    color: #2aaee2 !important;
+    text-decoration: underline;
+}
+
+.link:hover,
+#education a:hover,
+#experience a:hover,
+#publications a:hover,
+#awards .link:hover {
+    color: #1d8ed9 !important;
+    text-decoration: underline;
+}
+
+/* Button styles with pastel sky blue */
+.btn-info,
+.btn-warning,
+#experience .btn,
+#publications .btn {
+    background-color: #87CEEB !important;
+    border-color: #87CEEB !important;
+    color: #2C3E50 !important;
+    padding: 0 4px;
+    height: 22px;
+    line-height: 22px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-info:hover,
+.btn-info:focus,
+.btn-warning:hover,
+.btn-warning:focus,
+#experience .btn:hover,
+#experience .btn:focus,
+#publications .btn:hover,
+#publications .btn:focus {
+    background-color: #5DADE2 !important;
+    border-color: #5DADE2 !important;
+    color: #2C3E50 !important;
+}
+
+/* Button icons */
+.btn .fa-link,
+.btn .fa-github,
+.btn .fa-sticky-note,
+.btn .fa-video-camera,
+.btn .fa-certificate,
+.btn .fa-newspaper-o {
+    background: none !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: inherit;
+}
+
+
+
 /* Publications */
 #publications ol {
     list-style: none;
@@ -323,42 +397,10 @@ h3 .location {
 }
 
 /* Buttons */
-.btn-warning {
-    background-color: #ff8c00 !important;
-    border-color: #ff8c00 !important;
-    color: #fff !important;
-    padding: 0 4px;
-    height: 22px;
-    line-height: 22px;
-    font-size: 12px;
-    transition: all 0.3s ease;
-}
 
-.btn-warning:hover,
-.btn-warning:focus {
-    background-color: #ff6b00 !important;
-    border-color: #ff6b00 !important;
-}
 
-.btn-warning .fa-link {
-    background: none !important;
-    border: none !important;
-    color: #fff !important;
-    font-size: inherit;
-}
 
-#publications .btn,
-#experience .btn {
-    padding: 0 4px;
-    height: 22px;
-    line-height: 22px;
-    font-size: 12px;
-}
 
-.btn .fa-sticky-note,
-.btn .fa-video-camera {
-    color: #fff !important;
-}
 
 /* Icons */
 #experience .fa,
