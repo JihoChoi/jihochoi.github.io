@@ -396,6 +396,22 @@ h3 .location {
     margin-bottom: 0;
 }
 
+
+
+.highlight-text {
+    background-color: #d0ebff;
+    color: #003366;
+    padding: 2px 4px;
+    border-radius: 4px;
+    display: inline; /* 중요 */
+    box-decoration-break: clone; /* 줄바꿈 시 깔끔하게 */
+}
+
+
+
+
+
+
 /* Buttons */
 
 
