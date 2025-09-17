@@ -521,3 +521,19 @@ footer .copyright {
         margin-top: 15px;
     }
 }
+
+/* Brand Highlights (subtle, bold) */
+.brand-netmarble {
+    font-weight: 700;
+    color: #c89d00; /* muted yellow */
+}
+
+.brand-naver {
+    font-weight: 700;
+    color: #2db400; /* NAVER green */
+}
+
+.brand-kaist {
+    font-weight: 700;
+    color: #003366; /* KAIST blue */
+}
