@@ -143,7 +143,8 @@ abbr[title] {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 24px 24px 28px 24px;
+    /* padding: 24px 24px 28px 24px; */
+    padding: 28px 46px 28px 46px;
 }
 
 .home-card h1 {
@@ -152,6 +153,17 @@ abbr[title] {
 
 .home-card p {
     color: rgba(255, 255, 255, 0.92);
+}
+
+/* #home .home-card .btn {
+    margin-right: 4px;
+} */
+
+@media (max-width: 767px) {
+    #home .home-card .btn {
+        margin-top: 4px;
+        margin-right: 4px;
+    }
 }
 
 #home p {
@@ -552,6 +564,12 @@ footer .copyright {
 .brand-naver {
     font-weight: 700;
     color: #2db400; /* NAVER green */
+}
+
+.brand-kaist,
+.brand-snu,
+.brand-purdue {
+    font-weight: 700;
 }
 
 

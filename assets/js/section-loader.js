@@ -78,12 +78,18 @@ class SectionLoader {
 
         // 스무스 스크롤 네비게이션 다시 초기화
         if (typeof jQuery !== 'undefined' && jQuery.fn.singlePageNav) {
-            jQuery('.navbar-nav').singlePageNav({
-                offset: 70,
+            const $ = jQuery;
+            const navHeight = $('.navbar').outerHeight() || 70;
+            // 중복 바인딩 방지: 기존 핸들러 비활성화 후 재초기화
+            $('.navbar-nav a').off('click.singlePageNav');
+            $(window).off('scroll.singlePageNav');
+
+            $('.navbar-nav').singlePageNav({
+                offset: navHeight,
                 filter: ':not(.external)',
-                speed: 1000,
+                speed: 500,
                 currentClass: 'current',
-                easing: 'easeInOutExpo',
+                easing: 'swing',
                 updateHash: true
             });
         }
