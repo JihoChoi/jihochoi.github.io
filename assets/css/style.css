@@ -133,6 +133,27 @@ abbr[title] {
     height: calc(100vh - 55px);
 }
 
+/* Glassmorphism home card */
+
+.home-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 24px 24px 28px 24px;
+}
+
+.home-card h1 {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.home-card p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
 #home p {
     font-weight: 400;
     font-size: 14px;
@@ -533,7 +554,21 @@ footer .copyright {
     color: #2db400; /* NAVER green */
 }
 
-.brand-kaist {
+
+
+
+/* .brand-kaist {
     font-weight: 700;
-    color: #003366; /* KAIST blue */
+    color: #bce1f1;
 }
+
+.brand-snu {
+    font-weight: 700;
+    color: #8caae9;
+}
+
+.brand-purdue {
+    font-weight: 700;
+    color: #b19400;
+} */
+
