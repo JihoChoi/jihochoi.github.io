@@ -419,6 +419,7 @@ h3 .location {
 .authors u {
     background-color: #e3f2fd;
     /* color: #1565c0; */
+    font-weight: 500;
     padding: 1px 4px;
     border-radius: 3px;
     text-decoration: none;
