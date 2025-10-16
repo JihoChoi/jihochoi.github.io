@@ -4,6 +4,7 @@ body {
     font-family: "Open Sans", sans-serif;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 300;
+    /* font-size: 14px; */
     position: relative;
     width: 100%;
     height: 100%;
@@ -444,13 +445,27 @@ h3 .location {
 
 
 
+
 .highlight-text {
-    background-color: #d0ebff;
-    color: #003366;
+    background-color: #d0ebff; /* sky blue */
+    background-color: #e9fbe7; /* soft green */
+    background-color: #fff4cc; /* soft yellow */
+    color: #5b4500; /* dark golden brown for contrast */
     padding: 2px 4px;
     border-radius: 4px;
     display: inline; /* 중요 */
     box-decoration-break: clone; /* 줄바꿈 시 깔끔하게 */
+}
+
+/* Optional highlight variants */
+.highlight-text--yellow {
+    background-color: #fff4cc;
+    color: #5b4500;
+}
+
+.highlight-text--green {
+    background-color: #e9fbe7;
+    color: #0a5c2b;
 }
 
 
