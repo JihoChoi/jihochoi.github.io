@@ -19,7 +19,8 @@ h1 {
 
 h3 {
     font-size: 18px;
-    font-weight: bold;
+    /* font-weight: bold; */
+    /* font-weight: 550; */
 }
 
 p {
@@ -57,7 +58,8 @@ abbr[title] {
 .overlay {
     width: 100vw;
     height: calc(100vh - 55px);
-    background: rgba(50, 50, 50, 0.75);
+    /* background: rgba(50, 50, 50, 0.75); */
+    background: rgba(50, 50, 50, 0.05);
     padding-top: 100px;
     padding-bottom: 100px;
 }
@@ -100,12 +102,22 @@ abbr[title] {
     font-weight: bold;
     height: 50px;
     line-height: 25px;
+    font-variant: small-caps;
+    letter-spacing: 0.5px;
 }
 
 .navbar-default .nav li a {
     color: #666;
     font-weight: bold;
     height: 50px;
+    font-variant: small-caps;
+    letter-spacing: 0.5px;
+}
+
+.navbar-default .navbar-nav.text-uppercase > li > a {
+    text-transform: none !important;
+    font-variant: small-caps;
+    letter-spacing: 0.5px;
 }
 
 .navbar-default .nav li a:hover,
@@ -126,7 +138,9 @@ abbr[title] {
 
 /* Home Section */
 #home {
-    background: url("../images/source-code-background.png") no-repeat;
+    /* background: url("../images/source-code-background.png") no-repeat; */
+    /* background: url("../images/background/wave_green.png") no-repeat; */
+    background: url("../images/background/cloud_green.png") no-repeat;
     background-size: cover;
     color: #fff;
     text-align: center;
@@ -137,7 +151,8 @@ abbr[title] {
 /* Glassmorphism home card */
 
 .home-card {
-    background: rgba(255, 255, 255, 0.08);
+    /* background: rgba(255, 255, 255, 0.08); */
+    background: rgba(0, 0, 0, 0.45);
     border-radius: 16px;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.25);

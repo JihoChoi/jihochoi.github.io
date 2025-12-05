@@ -16,11 +16,11 @@ $(function() {
   });
 });
 
-$("#down").click(function() {
+$(document).on("click", "#down, #down a", function(e) {
+  e.preventDefault();
+  var navHeight = $(".navbar").outerHeight() || 70;
   $([document.documentElement, document.body]).animate(
-    {
-      scrollTop: $("#about").offset().top - 100
-    },
+    { scrollTop: $("#about").offset().top - navHeight },
     500
   );
 });
