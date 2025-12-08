@@ -176,9 +176,30 @@ abbr[title] {
 } */
 
 @media (max-width: 767px) {
+    /* Reduce vertical space on mobile */
+    .overlay {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    
+    .home-card {
+        padding: 20px 24px !important;
+        margin: 20px auto !important;
+    }
+    
     #home .home-card .btn {
         margin-top: 4px;
         margin-right: 4px;
+    }
+    
+    #home h1 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+    
+    #home p {
+        font-size: 12px;
+        line-height: 1.8em;
     }
 }
 
