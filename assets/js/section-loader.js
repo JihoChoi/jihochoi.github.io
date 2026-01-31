@@ -67,14 +67,16 @@ class SectionLoader {
     /**
      * 모든 섹션이 로드된 후 초기화 작업을 수행합니다.
      */
-    initializeAfterLoad() {
+    async initializeAfterLoad() {
         // WOW.js 다시 초기화 (애니메이션 효과를 위해)
         if (typeof WOW !== 'undefined') {
             new WOW().init();
         }
 
-        // Publications 필터 기능 다시 초기화
-        this.initializePublicationsFilter();
+        // Publications 렌더러 초기화 (JSON 기반 동적 렌더링)
+        if (window.publicationsRenderer) {
+            await window.publicationsRenderer.init();
+        }
 
         // 스무스 스크롤 네비게이션 다시 초기화
         if (typeof jQuery !== 'undefined' && jQuery.fn.singlePageNav) {
@@ -95,37 +97,6 @@ class SectionLoader {
         }
 
         console.log('초기화 작업이 완료되었습니다.');
-    }
-
-    /**
-     * Publications 필터 기능을 초기화합니다.
-     */
-    initializePublicationsFilter() {
-        const $ = jQuery;
-        if (!$ || !$('.btn-pub-filter').length) {
-            return;
-        }
-
-        function applyPublicationFilter(mode) {
-            const $rows = $('#publications .publication-row');
-            if (mode === 'selected') {
-                $rows.hide();
-                $rows.filter('.selected').show();
-            } else {
-                $rows.show();
-            }
-        }
-
-        // 기본: All 활성화
-        applyPublicationFilter('all');
-
-        // 버튼 클릭 이벤트 (이전 이벤트 리스너 제거 후 재등록)
-        $('.btn-pub-filter').off('click.publicationFilter').on('click.publicationFilter', function() {
-            const mode = $(this).data('filter');
-            $('.btn-pub-filter').removeClass('active btn-primary').addClass('btn-default');
-            $(this).addClass('active btn-primary').removeClass('btn-default');
-            applyPublicationFilter(mode);
-        });
     }
 
     /**
