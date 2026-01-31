@@ -140,9 +140,14 @@ class PublicationsRenderer {
       venue += ` ${pub.year}</b>`;
     }
     
-    // venue_detail은 연도 뒤에 그대로 추가 (값 자체에 괄호 포함)
+    // venue_detail: 괄호로 시작하면 bold 없이, 아니면 bold 처리
+    // 'Findings' → bold 처리, '(SCIE)' → bold 없이 처리
     if (pub.venue_detail) {
-      venue = venue.replace('</b>', ` ${pub.venue_detail}</b>`);
+      if (pub.venue_detail.startsWith('(')) {
+        venue += ` ${pub.venue_detail}`;
+      } else {
+        venue = venue.replace('</b>', ` ${pub.venue_detail}</b>`);
+      }
     }
     
     if (pub.acceptance_rate) {
