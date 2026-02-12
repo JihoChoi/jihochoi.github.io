@@ -32,15 +32,15 @@
       "pdf_url": "https://drive.google.com/file/d/1C2sjtw7jUZWqCD_BC0pWgBRatKOZ4fhv/view?usp=sharing"
     },
     {
-      "id": "P2",
+      "id": "C14",
       "title": "What \"Not\" to Detect: Negation-Aware VLMs via Structured Reasoning and Token Merging",
       "authors": ["Inha Kang", "Youngsun Lim", "Seonho Lee", "Jiho Choi", "Junsuk Choe", "Hyunjung Shim"],
-      "venue": "arXiv",
-      "year": 2025,
-      "month": 10,
-      "type": "preprint",
+      "venue": "ICLR",
+      "year": 2026,
+      "type": "conference",
       "selected": false,
-      "image": "assets/images/publications/2025_10_arXiv.png",
+      "acceptance_rate": "28.2% (≈ 5,339 / 18,949)",
+      "image": "assets/images/publications/2026_ICLR.png",
       "pdf_url": "https://arxiv.org/abs/2510.13232"
     },
     {
