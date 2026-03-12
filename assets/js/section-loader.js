@@ -12,7 +12,8 @@ class SectionLoader {
             { id: 'experience-section', file: 'sections/experience.html' },
             { id: 'awards-section', file: 'sections/awards.html' },
             { id: 'research-section', file: 'sections/research.html' },
-            { id: 'publications-section', file: 'sections/publications.html' }
+            { id: 'publications-section', file: 'sections/publications.html' },
+            { id: 'service-section', file: 'sections/service.html' }
         ];
         this.loadedSections = new Set();
     }
