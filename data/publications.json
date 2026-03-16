@@ -20,6 +20,17 @@
   },
   "publications": [
     {
+      "id": "P4",
+      "title": "Dense Reward for Multi-View 3D Reasoning with Global Maps and Local Views",
+      "authors": ["Jiho Choi*", "Seonho Lee*", "Seojeong Park", "Hyunjung Shim"],
+      "venue": "Preprint",
+      "year": 2026,
+      "month": 3,
+      "type": "preprint",
+      "selected": true,
+      "image": "assets/images/publications/2026_03_arXiv.png"
+    },
+    {
       "id": "P3",
       "title": "Mitigating Perceptual Judgment Bias in Multimodal LLM-as-a-Judge via Perceptual Perturbation and Reward Modeling",
       "authors": ["Seojeong Park*", "Jiho Choi*", "Junyong Kang", "Seonho Lee", "Jaeyo Shin", "Hyunjung Shim"],
