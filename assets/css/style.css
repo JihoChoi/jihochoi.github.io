@@ -143,12 +143,19 @@ abbr[title] {
 #home {
     /* background: url("../images/source-code-background.png") no-repeat; */
     /* background: url("../images/background/wave_green.png") no-repeat; */
-    background: url("../images/background/cloud_green.png") no-repeat;
+    background: url("../images/background/cloud_green.png") no-repeat center center;
     background-size: cover;
+    background-attachment: fixed;
     color: #fff;
     text-align: center;
     width: 100%;
     height: calc(100vh - 55px);
+}
+
+@media (max-width: 767px) {
+    #home {
+        background-attachment: scroll;
+    }
 }
 
 /* Glassmorphism home card */
@@ -557,6 +564,91 @@ h3 .location {
 #publications .fa,
 #awards .fa {
     font-size: 12px;
+}
+
+/* Academic Service */
+#service {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.service-table {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.service-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.service-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+    min-width: 160px;
+    padding-top: 4px;
+    white-space: nowrap;
+}
+
+.service-venues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.venue-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    background: #f2f5f9;
+    border: 1px solid #d0d7de;
+    /* border-radius: 20px; */
+    border-radius: 8px;
+    font-size: 12px;
+    color: #444;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+a.venue-chip:hover {
+    background: #e6eef8;
+    border-color: #c5ced6;
+    color: #333;
+    text-decoration: none;
+}
+
+.venue-chip--gold {
+    background: #fff8e1;
+    border-color: #ffd54f;
+    color: #5b4000;
+}
+
+a.venue-chip--gold:hover {
+    background: #fff3cd;
+    border-color: #ffca28;
+    color: #5b4000;
+}
+
+.venue-note {
+    font-size: 11px;
+    color: #a07000;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+@media (max-width: 767px) {
+    .service-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+    .service-label {
+        min-width: unset;
+    }
 }
 
 /* Footer */
