@@ -97,6 +97,11 @@ class SectionLoader {
             });
         }
 
+        // Home section parallax (must run after home.html is injected)
+        if (typeof window.initHomeParallax === 'function') {
+            window.initHomeParallax();
+        }
+
         console.log('초기화 작업이 완료되었습니다.');
     }
 

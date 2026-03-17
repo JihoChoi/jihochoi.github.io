@@ -59,6 +59,8 @@ abbr[title] {
 
 /* Layout */
 .overlay {
+    position: relative;
+    z-index: 1;
     width: 100vw;
     height: calc(100vh - 55px);
     /* background: rgba(50, 50, 50, 0.75); */
@@ -141,21 +143,24 @@ abbr[title] {
 
 /* Home Section */
 #home {
-    /* background: url("../images/source-code-background.png") no-repeat; */
-    /* background: url("../images/background/wave_green.png") no-repeat; */
-    background: url("../images/background/cloud_green.png") no-repeat center center;
-    background-size: cover;
-    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
     color: #fff;
     text-align: center;
     width: 100%;
     height: calc(100vh - 55px);
 }
 
-@media (max-width: 767px) {
-    #home {
-        background-attachment: scroll;
-    }
+.home-parallax-bg {
+    position: absolute;
+    top: -25%;
+    left: 0;
+    width: 100%;
+    height: 150%;
+    background: url("../images/background/cloud_green.png") no-repeat center center;
+    background-size: cover;
+    will-change: transform;
+    z-index: 0;
 }
 
 /* Glassmorphism home card */
