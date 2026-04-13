@@ -43,6 +43,18 @@
       "pdf_url": "https://drive.google.com/file/d/1C2sjtw7jUZWqCD_BC0pWgBRatKOZ4fhv/view?usp=sharing"
     },
     {
+      "id": "C15",
+      "title": "PosterForest: Hierarchical Multi-Agent Collaboration for Scientific Poster Generation",
+      "authors": ["Jiho Choi*", "Seojeong Park*", "Seongjong Song", "Hyunjung Shim"],
+      "venue": "ACL",
+      "year": 2026,
+      "type": "conference",
+      "selected": true,
+      "acceptance_rate": "TBA",
+      "image": "assets/images/publications/2026_ACL.png",
+      "pdf_url": "https://arxiv.org/abs/2508.21720"
+    },
+    {
       "id": "C14",
       "title": "What \"Not\" to Detect: Negation-Aware VLMs via Structured Reasoning and Token Merging",
       "authors": ["Inha Kang", "Youngsun Lim", "Seonho Lee", "Jiho Choi", "Junsuk Choe", "Hyunjung Shim"],
@@ -50,21 +62,9 @@
       "year": 2026,
       "type": "conference",
       "selected": false,
-      "acceptance_rate": "TBA",
+      "acceptance_rate": "27.4% (≈ 5,355 / 19,525)",
       "image": "assets/images/publications/2026_ICLR.png",
       "pdf_url": "https://arxiv.org/abs/2510.13232"
-    },
-    {
-      "id": "P1",
-      "title": "PosterForest: Hierarchical Multi-Agent Collaboration for Scientific Poster Generation",
-      "authors": ["Jiho Choi*", "Seojeong Park*", "Seongjong Song", "Hyunjung Shim"],
-      "venue": "arXiv",
-      "year": 2025,
-      "month": 8,
-      "type": "preprint",
-      "selected": true,
-      "image": "assets/images/publications/2025_08_arXiv.png",
-      "pdf_url": "https://arxiv.org/abs/2508.21720"
     },
     {
       "id": "C13",
@@ -99,7 +99,8 @@
       "year": 2025,
       "type": "conference",
       "selected": true,
-      "acceptance_rate": "39.5% (≈ (1,811 + 1,418) / 8,174) (Main + Findings)",
+      "acceptance_rate": "39.5% (≈ (1,811 + 1,418) / 8,174)",
+      "acceptance_rate_detail": "39.5% (≈ (1,811 + 1,418) / 8,174) (Main + Findings)",
       "image": "assets/images/publications/2025_EMNLP.png",
       "pdf_url": "https://www.arxiv.org/abs/2506.09883",
       "code_url": "https://github.com/kaist-cvml/3d-vlm-gd"

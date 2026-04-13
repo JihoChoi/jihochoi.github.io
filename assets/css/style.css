@@ -1,17 +1,13 @@
 /* Base Styles */
 body {
     background: #fff;
-    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Ubuntu", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
     font-weight: 400;
     /* font-size: 14px; */
     position: relative;
     width: 100%;
     height: 100%;
     overflow-x: hidden;
-    /* Font rendering optimization */
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
 }
 
 h1 {
@@ -24,6 +20,13 @@ h3 {
     font-size: 18px;
     /* font-weight: bold; */
     /* font-weight: 550; */
+}
+
+.section-heading {
+    font-size: 17px;
+    /* font-weight: 600; */
+    /* letter-spacing: 0.3px; */
+    color: #333;
 }
 
 p {
@@ -146,7 +149,7 @@ abbr[title] {
     position: relative;
     overflow: hidden;
     color: #fff;
-    text-align: center;
+    text-align: left;
     width: 100%;
     height: calc(100vh - 55px);
 }
@@ -490,6 +493,10 @@ h3 .location {
     margin-bottom: 20px;
 }
 
+#publications .row:first-child {
+    margin-bottom: 0;
+}
+
 #publications .row:last-child {
     margin-bottom: 0;
 }
@@ -527,37 +534,47 @@ h3 .location {
 /* Buttons */
 
 
-/* Publications filter buttons (distinct style) */
+/* Publications filter buttons - liquid glass style */
 #publications .btn-group .btn-pub-filter {
-    background: #f2f5f9 !important;
-    border: 1px solid #d0d7de !important;
-    color: #2c3e50 !important;
-    padding: 0 14px !important;
-    height: 30px !important;
-    line-height: 30px !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    color: #3a4a5c !important;
+    padding: 0 18px !important;
+    height: 32px !important;
+    line-height: 32px !important;
     font-size: 12px !important;
-    font-weight: 600 !important;
-    border-radius: 16px !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+    font-weight: 500 !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(12px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+    box-shadow: 0 2px 8px rgba(100, 140, 200, 0.12), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+    transition: all 0.2s ease !important;
+    letter-spacing: 0.2px !important;
 }
 
 #publications .btn-group .btn-pub-filter:hover,
 #publications .btn-group .btn-pub-filter:focus {
-    background: #e6eef8 !important;
-    border-color: #c5ced6 !important;
-    color: #2c3e50 !important;
+    background: rgba(255, 255, 255, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.9) !important;
+    color: #1e2533 !important;
+    box-shadow: 0 4px 16px rgba(100, 140, 200, 0.18), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+    transform: translateY(-1px) !important;
 }
 
-/* Active/selected state with pressed look */
+/* Active state */
 #publications .btn-group .btn-pub-filter.active {
-    background: linear-gradient(135deg, #4aa3ff, #1d8ed9) !important;
-    border-color: #1d8ed9 !important;
-    color: #ffffff !important;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15), 0 2px 6px rgba(29,142,217,0.2) !important;
+    background: rgba(40, 167, 233, 0.18) !important;
+    border: 1px solid rgba(40, 167, 233, 0.45) !important;
+    color: #1278b8 !important;
+    backdrop-filter: blur(12px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(180%) !important;
+    box-shadow: 0 2px 12px rgba(40, 167, 233, 0.2), inset 0 1px 0 rgba(255,255,255,0.7) !important;
+    font-weight: 600 !important;
 }
 
 #publications .btn-group .btn-pub-filter:active {
-    transform: translateY(1px);
+    transform: translateY(0px) !important;
+    box-shadow: 0 1px 4px rgba(100, 140, 200, 0.15), inset 0 1px 0 rgba(255,255,255,0.6) !important;
 }
 
 
