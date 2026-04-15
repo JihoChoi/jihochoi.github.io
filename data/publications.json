@@ -50,6 +50,7 @@
       "year": 2026,
       "type": "conference",
       "selected": true,
+      "highlight": true,
       "acceptance_rate": "TBA",
       "image": "assets/images/publications/2026_ACL.png",
       "pdf_url": "https://arxiv.org/abs/2508.21720"
@@ -99,6 +100,7 @@
       "year": 2025,
       "type": "conference",
       "selected": true,
+      "highlight": true,
       "acceptance_rate": "39.5% (≈ (1,811 + 1,418) / 8,174)",
       "acceptance_rate_detail": "39.5% (≈ (1,811 + 1,418) / 8,174) (Main + Findings)",
       "image": "assets/images/publications/2025_EMNLP.png",
