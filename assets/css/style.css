@@ -187,6 +187,12 @@ abbr[title] {
     gap: 36px;
 }
 
+.home-card-top {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
 .home-card-content {
     flex: 1;
     min-width: 0;
@@ -244,7 +250,7 @@ abbr[title] {
         margin-right: 4px;
     }
     
-    .home-card {
+    .home-card-top {
         flex-direction: column-reverse;
         gap: 20px;
     }
@@ -554,7 +560,7 @@ h3 .location {
     background-color: #e9fbe7; /* soft green */
     background-color: #fff4cc; /* soft yellow */
     color: #5b4500; /* dark golden brown for contrast */
-    padding: 2px 4px;
+    padding: 2px 0;
     border-radius: 4px;
     display: inline; /* 중요 */
     box-decoration-break: clone; /* 줄바꿈 시 깔끔하게 */
