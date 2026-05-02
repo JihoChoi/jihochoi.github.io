@@ -102,6 +102,11 @@ class SectionLoader {
             window.initHomeParallax();
         }
 
+        // Home section mouse ripple effect
+        if (typeof window.initMouseRipple === 'function') {
+            window.initMouseRipple();
+        }
+
         console.log('초기화 작업이 완료되었습니다.');
     }
 

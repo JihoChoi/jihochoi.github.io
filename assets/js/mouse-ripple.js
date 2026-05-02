@@ -1,0 +1,90 @@
+/**
+ * Ambient mouse light effect for the home section background.
+ * A large, soft light bloom that lazily drifts toward the mouse —
+ * no rings, no clutter. Just a gentle glow across the whole bg.
+ */
+window.initMouseRipple = function () {
+    const canvas = document.getElementById('home-ripple-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const home = document.getElementById('home');
+
+    let W, H;
+
+    // Mouse & two independently-lagged glow centers
+    const mouse = { x: -1, y: -1, active: false };
+    const near  = { x: 0, y: 0 }; // follows faster  — tighter inner glow
+    const far   = { x: 0, y: 0 }; // follows slower  — wide ambient halo
+
+    function resize() {
+        W = canvas.width  = home.offsetWidth;
+        H = canvas.height = home.offsetHeight;
+        // Start both glows at center so they don't fly in from top-left
+        if (!mouse.active) {
+            near.x = far.x = W / 2;
+            near.y = far.y = H / 2;
+        }
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    document.addEventListener('mousemove', function (e) {
+        const rect = home.getBoundingClientRect();
+        if (e.clientX < rect.left || e.clientX > rect.right ||
+            e.clientY < rect.top  || e.clientY > rect.bottom) {
+            mouse.active = false;
+            return;
+        }
+        mouse.active = true;
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+    }, { passive: true });
+
+    // How quickly opacity transitions in/out
+    let alpha = 0; // current rendered opacity multiplier
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        if (mouse.active) {
+            // Drift lazily toward the cursor
+            near.x += (mouse.x - near.x) * 0.055;
+            near.y += (mouse.y - near.y) * 0.055;
+            far.x  += (mouse.x - far.x)  * 0.025;
+            far.y  += (mouse.y - far.y)  * 0.025;
+            alpha  += (1 - alpha) * 0.06;
+        } else {
+            alpha *= 0.94; // gentle fade-out when mouse leaves
+        }
+
+        if (alpha < 0.005) {
+            requestAnimationFrame(draw);
+            return;
+        }
+
+        const a = alpha;
+
+        // Wide ambient halo (large, very transparent)
+        const R1 = Math.min(W, H) * 0.55;
+        const g1 = ctx.createRadialGradient(far.x, far.y, 0, far.x, far.y, R1);
+        g1.addColorStop(0,   `rgba(255, 255, 255, ${(0.07 * a).toFixed(3)})`);
+        g1.addColorStop(0.4, `rgba(40,  167, 233, ${(0.04 * a).toFixed(3)})`);
+        g1.addColorStop(1,   'rgba(40, 167, 233, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        // Tighter inner glow (brighter center)
+        const R2 = Math.min(W, H) * 0.28;
+        const g2 = ctx.createRadialGradient(near.x, near.y, 0, near.x, near.y, R2);
+        g2.addColorStop(0,   `rgba(255, 255, 255, ${(0.10 * a).toFixed(3)})`);
+        g2.addColorStop(0.5, `rgba(180, 220, 255, ${(0.05 * a).toFixed(3)})`);
+        g2.addColorStop(1,   'rgba(180, 220, 255, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+};
