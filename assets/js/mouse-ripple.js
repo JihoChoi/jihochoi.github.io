@@ -42,49 +42,63 @@ window.initMouseRipple = function () {
     }, { passive: true });
 
     // How quickly opacity transitions in/out
-    let alpha = 0; // current rendered opacity multiplier
+    let alpha = 0;
+    let rafId = null;
+    let loopActive = false;
 
     function draw() {
         ctx.clearRect(0, 0, W, H);
 
         if (mouse.active) {
-            // Drift lazily toward the cursor
             near.x += (mouse.x - near.x) * 0.055;
             near.y += (mouse.y - near.y) * 0.055;
             far.x  += (mouse.x - far.x)  * 0.025;
             far.y  += (mouse.y - far.y)  * 0.025;
             alpha  += (1 - alpha) * 0.06;
         } else {
-            alpha *= 0.94; // gentle fade-out when mouse leaves
+            alpha *= 0.94;
         }
 
-        if (alpha < 0.005) {
-            requestAnimationFrame(draw);
-            return;
+        if (alpha >= 0.005) {
+            const a = alpha;
+
+            const R1 = Math.min(W, H) * 0.55;
+            const g1 = ctx.createRadialGradient(far.x, far.y, 0, far.x, far.y, R1);
+            g1.addColorStop(0,   `rgba(255, 255, 255, ${(0.07 * a).toFixed(3)})`);
+            g1.addColorStop(0.4, `rgba(40,  167, 233, ${(0.04 * a).toFixed(3)})`);
+            g1.addColorStop(1,   'rgba(40, 167, 233, 0)');
+            ctx.fillStyle = g1;
+            ctx.fillRect(0, 0, W, H);
+
+            const R2 = Math.min(W, H) * 0.28;
+            const g2 = ctx.createRadialGradient(near.x, near.y, 0, near.x, near.y, R2);
+            g2.addColorStop(0,   `rgba(255, 255, 255, ${(0.10 * a).toFixed(3)})`);
+            g2.addColorStop(0.5, `rgba(180, 220, 255, ${(0.05 * a).toFixed(3)})`);
+            g2.addColorStop(1,   'rgba(180, 220, 255, 0)');
+            ctx.fillStyle = g2;
+            ctx.fillRect(0, 0, W, H);
         }
 
-        const a = alpha;
-
-        // Wide ambient halo (large, very transparent)
-        const R1 = Math.min(W, H) * 0.55;
-        const g1 = ctx.createRadialGradient(far.x, far.y, 0, far.x, far.y, R1);
-        g1.addColorStop(0,   `rgba(255, 255, 255, ${(0.07 * a).toFixed(3)})`);
-        g1.addColorStop(0.4, `rgba(40,  167, 233, ${(0.04 * a).toFixed(3)})`);
-        g1.addColorStop(1,   'rgba(40, 167, 233, 0)');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, W, H);
-
-        // Tighter inner glow (brighter center)
-        const R2 = Math.min(W, H) * 0.28;
-        const g2 = ctx.createRadialGradient(near.x, near.y, 0, near.x, near.y, R2);
-        g2.addColorStop(0,   `rgba(255, 255, 255, ${(0.10 * a).toFixed(3)})`);
-        g2.addColorStop(0.5, `rgba(180, 220, 255, ${(0.05 * a).toFixed(3)})`);
-        g2.addColorStop(1,   'rgba(180, 220, 255, 0)');
-        ctx.fillStyle = g2;
-        ctx.fillRect(0, 0, W, H);
-
-        requestAnimationFrame(draw);
+        if (loopActive) rafId = requestAnimationFrame(draw);
     }
 
-    draw();
+    function startLoop() {
+        if (loopActive) return;
+        loopActive = true;
+        rafId = requestAnimationFrame(draw);
+    }
+
+    function stopLoop() {
+        loopActive = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        ctx.clearRect(0, 0, W, H);
+        alpha = 0;
+    }
+
+    // Run only while home section is visible
+    const observer = new IntersectionObserver(function (entries) {
+        entries[0].isIntersecting ? startLoop() : stopLoop();
+    }, { threshold: 0.01 });
+
+    observer.observe(home);
 };
