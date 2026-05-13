@@ -797,6 +797,11 @@ footer .copyright {
     color: #2db400; /* NAVER green */
 }
 
+.brand-nec {
+    font-weight: 700;
+    color: #003087; /* NEC blue */
+}
+
 .brand-kaist,
 .brand-snu,
 .brand-purdue {
