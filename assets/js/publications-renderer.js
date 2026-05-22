@@ -177,7 +177,7 @@ class PublicationsRenderer {
           <i class="fa fa-github"></i>
         </a>
         <a href="${pub.code_url}">
-          <img src="https://img.shields.io/github/stars/${this.extractGitHubRepo(pub.code_url)}?style=social&amp;label=Stars" alt="">
+          <img src="https://img.shields.io/github/stars/${this.extractGitHubRepo(pub.code_url)}?style=social&amp;label=Stars&amp;cacheSeconds=43200" alt="">
         </a>
       `;
     }
