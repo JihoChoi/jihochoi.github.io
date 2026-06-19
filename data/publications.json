@@ -23,12 +23,14 @@
       "id": "P4",
       "title": "Dense Reward for Multi-View 3D Reasoning with Global Maps and Local Views",
       "authors": ["Jiho Choi*", "Seonho Lee*", "Seojeong Park", "Hyunjung Shim"],
-      "venue": "Preprint",
+      "venue": "ECCV",
       "year": 2026,
-      "month": 3,
-      "type": "preprint",
+      "type": "conference",
       "selected": true,
-      "image": "assets/images/publications/2026_03_arXiv.png"
+      "highlight": true,
+      "acceptance_rate": "27.5% (≈ 2,883 / 10,473)",
+      "image": "assets/images/publications/2026_ECCV.png",
+      "code_url": "https://github.com/kaist-cvml/DR-MV3D"
     },
     {
       "id": "C16",
@@ -41,7 +43,8 @@
       "highlight": true,
       "acceptance_rate": "26.6% (≈ 6,352 / 23,918)",
       "image": "assets/images/publications/2026_ICML.png",
-      "pdf_url": "https://arxiv.org/abs/2606.02578"
+      "pdf_url": "https://arxiv.org/abs/2606.02578",
+      "code_url": "https://github.com/kaist-cvml/perception-judge"
     },
     {
       "id": "C15",
@@ -54,7 +57,8 @@
       "highlight": true,
       "acceptance_rate": "19% (≈ TBA / 12,148)",
       "image": "assets/images/publications/2026_ACL.png",
-      "pdf_url": "https://arxiv.org/abs/2508.21720"
+      "pdf_url": "https://arxiv.org/abs/2508.21720",
+      "code_url": "https://github.com/kaist-cvml/poster-forest"
     },
     {
       "id": "C14",
@@ -66,7 +70,8 @@
       "selected": false,
       "acceptance_rate": "27.4% (≈ 5,355 / 19,525)",
       "image": "assets/images/publications/2026_ICLR.png",
-      "pdf_url": "https://arxiv.org/abs/2510.13232"
+      "pdf_url": "https://arxiv.org/abs/2510.13232",
+      "code_url": "https://github.com/kaist-cvml/Negation-Aware_VLM"
     },
     {
       "id": "C13",
