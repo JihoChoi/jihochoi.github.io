@@ -15,7 +15,8 @@
       "acceptance_rate": "(선택) 합격률 - 예: '22.1% (≈ 2,878 / 13,008)'",
       "image": "(선택) 썸네일 이미지 경로 - 예: 'assets/images/publications/2025_CVPR.png'",
       "pdf_url": "(선택) 논문 링크",
-      "code_url": "(선택) GitHub 코드 링크"
+      "code_url": "(선택) GitHub 코드 링크",
+      "award": "(선택) 논문 관련 수상 - 🏆와 함께 표시됨, 예: 'Qualcomm Innovation Fellowship Korea (QIFK) 2025 Finalist'"
     }
   },
   "publications": [
@@ -109,6 +110,7 @@
       "highlight": true,
       "acceptance_rate": "39.5% (≈ (1,811 + 1,418) / 8,174)",
       "acceptance_rate_detail": "39.5% (≈ (1,811 + 1,418) / 8,174) (Main + Findings)",
+      "award": "Qualcomm Innovation Fellowship Korea (QIFK) 2025 Finalist",
       "image": "assets/images/publications/2025_EMNLP.png",
       "pdf_url": "https://www.arxiv.org/abs/2506.09883",
       "code_url": "https://github.com/kaist-cvml/3d-vlm-gd"
@@ -150,7 +152,8 @@
       "acceptance_rate": "22.1% (≈ 2,878 / 13,008)",
       "image": "assets/images/publications/2025_CVPR.png",
       "pdf_url": "https://cvpr.thecvf.com/virtual/2025/poster/32627",
-      "code_url": "https://github.com/kaist-cvml/part-catseg"
+      "code_url": "https://github.com/kaist-cvml/part-catseg",
+      "award": "Qualcomm Innovation Fellowship Korea (QIFK) 2025 Finalist"
     },
     {
       "id": "C7",

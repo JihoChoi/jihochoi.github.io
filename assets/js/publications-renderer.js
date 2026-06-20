@@ -109,6 +109,7 @@ class PublicationsRenderer {
             <h4>${pub.highlight ? `<span class="highlight-text">${pub.title}</span>` : pub.title}</h4>
             <p class="authors">${authors}</p>
             <p class="venue">${venue}${links}</p>
+            ${pub.award ? `<p class="publication-award">🏆 ${pub.award}</p>` : ''}
           </div>
         </div>
       </div>

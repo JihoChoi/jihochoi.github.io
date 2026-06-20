@@ -550,6 +550,14 @@ h3 .location {
     line-height: 1.5;
 }
 
+.publication-content .publication-award {
+    font-size: 13px;
+    margin-top: 4px;
+    margin-bottom: 0;
+    color: #b8860b;
+    line-height: 1.4;
+}
+
 /* Publication Row Spacing */
 #publications .row {
     margin-bottom: 20px;
