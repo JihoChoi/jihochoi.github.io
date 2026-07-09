@@ -21,7 +21,7 @@
   },
   "publications": [
     {
-      "id": "P4",
+      "id": "C18",
       "title": "Dense Reward for Multi-View 3D Reasoning with Global Maps and Local Views",
       "authors": ["Jiho Choi*", "Seonho Lee*", "Seojeong Park", "Hyunjung Shim"],
       "venue": "ECCV",
@@ -34,6 +34,18 @@
       "code_url": "https://github.com/kaist-cvml/DR-MV3D"
     },
     {
+      "id": "C17",
+      "title": "Gauge-Equivariant Graph Networks via Self-Interference Cancellation",
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Jiwoo Kang"],
+      "venue": "ICML",
+      "year": 2026,
+      "type": "conference",
+      "selected": false,
+      "acceptance_rate": "26.6% (≈ 6,352 / 23,918)",
+      "image": "assets/images/publications/2026_ICML_B.png",
+      "pdf_url": "https://arxiv.org/abs/2511.16062"
+    },
+    {
       "id": "C16",
       "title": "Mitigating Perceptual Judgment Bias in Multimodal LLM-as-a-Judge via Perceptual Perturbation and Reward Modeling",
       "authors": ["Seojeong Park*", "Jiho Choi*", "Junyong Kang", "Seonho Lee", "Jaeyo Shin", "Hyunjung Shim"],
@@ -43,7 +55,7 @@
       "selected": true,
       "highlight": true,
       "acceptance_rate": "26.6% (≈ 6,352 / 23,918)",
-      "image": "assets/images/publications/2026_ICML.png",
+      "image": "assets/images/publications/2026_ICML_A.png",
       "pdf_url": "https://arxiv.org/abs/2606.02578",
       "code_url": "https://github.com/kaist-cvml/perception-judge"
     },
@@ -56,7 +68,7 @@
       "type": "conference",
       "selected": true,
       "highlight": true,
-      "acceptance_rate": "19% (≈ TBA / 12,148)",
+      "acceptance_rate": "18.9% (≈ 2,296 / 12,148)",
       "image": "assets/images/publications/2026_ACL.png",
       "pdf_url": "https://arxiv.org/abs/2508.21720",
       "code_url": "https://github.com/kaist-cvml/poster-forest"
@@ -89,7 +101,7 @@
     {
       "id": "C12",
       "title": "Sheaf Graph Neural Networks via PAC-Bayes Spectral Optimization",
-      "authors": ["Younhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
       "venue": "AAAI",
       "year": 2026,
       "type": "conference",
@@ -131,7 +143,7 @@
     {
       "id": "C9",
       "title": "Selective Blocking Framework for Message-Passing Neural Networks on Heterophilic and Uncertain Graphs",
-      "authors": ["Younhyuk Choi", "Taewook Ko", "Jiho Choi", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Taewook Ko", "Jiho Choi", "Chong-kwon Kim"],
       "venue": "UAI",
       "year": 2025,
       "type": "conference",
@@ -171,7 +183,7 @@
     {
       "id": "C6",
       "title": "Mitigating Overfitting in Graph Neural Networks via Feature and Hyperplane Perturbation",
-      "authors": ["Younhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
       "venue": "WSDM",
       "year": 2025,
       "type": "conference",
@@ -183,7 +195,7 @@
     {
       "id": "C5",
       "title": "Review-Based Hyperbolic Cross-Domain Recommendation",
-      "authors": ["Younhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
       "venue": "WSDM",
       "year": 2025,
       "type": "conference",
@@ -222,7 +234,7 @@
     {
       "id": "C2",
       "title": "Finding Heterophilic Neighbors via Confidence-based Subgraph Matching for Semi-supervised Node Classification",
-      "authors": ["Younhyuk Choi", "Jiho Choi", "Taewook Ko", "Hyungho Byun", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Taewook Ko", "Hyungho Byun", "Chong-kwon Kim"],
       "venue": "CIKM",
       "year": 2022,
       "type": "conference",
@@ -234,7 +246,7 @@
     {
       "id": "C1",
       "title": "Review-Based Domain Disentanglement without Duplicate Users or Contexts for Cross-Domain Recommendation",
-      "authors": ["Younhyuk Choi", "Jiho Choi", "Taewook Ko", "Hyungho Byun", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Taewook Ko", "Hyungho Byun", "Chong-kwon Kim"],
       "venue": "CIKM",
       "year": 2022,
       "type": "conference",
@@ -246,7 +258,7 @@
     {
       "id": "J3",
       "title": "Beyond Binary: Improving Signed Message Passing in Graph Neural Networks for Multi-Class Graphs",
-      "authors": ["Younhyuk Choi", "Taewook Ko", "Jiho Choi", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Taewook Ko", "Jiho Choi", "Chong-kwon Kim"],
       "venue": "IEEE TPAMI",
       "venue_detail": "(SCIE)",
       "year": 2025,
@@ -258,7 +270,7 @@
     {
       "id": "J2",
       "title": "Beyond Message-Passing: Generalization of Graph Neural Networks via Feature Perturbation for Semi-supervised Node Classification",
-      "authors": ["Younhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
+      "authors": ["Yoonhyuk Choi", "Jiho Choi", "Taewook Ko", "Chong-kwon Kim"],
       "venue": "IEEE TNNLS",
       "venue_detail": "(SCIE)",
       "year": 2024,
@@ -270,7 +282,7 @@
     {
       "id": "J1",
       "title": "Dynamic Graph Convolutional Networks with Attention Mechanism for Rumor Detection on Social Media",
-      "authors": ["Jiho Choi", "Taewook Ko", "Younhyuk Choi", "Hyungho Byun", "Chong-kwon Kim"],
+      "authors": ["Jiho Choi", "Taewook Ko", "Yoonhyuk Choi", "Hyungho Byun", "Chong-kwon Kim"],
       "venue": "PLOS ONE",
       "venue_detail": "(SCIE)",
       "year": 2021,
