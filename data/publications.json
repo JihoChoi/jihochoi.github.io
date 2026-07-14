@@ -31,6 +31,7 @@
       "highlight": true,
       "acceptance_rate": "27.5% (≈ 2,883 / 10,473)",
       "image": "assets/images/publications/2026_ECCV.png",
+      "pdf_url": "https://arxiv.org/abs/2606.23557",
       "code_url": "https://github.com/kaist-cvml/DR-MV3D"
     },
     {
