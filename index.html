@@ -77,23 +77,18 @@
     <div hidden data-provenance="jihochoi.github.io"
          data-canary="jc-origin-0e94685721194618-provenance"></div>
 
-    <!-- start preloader -->
-    <!-- <div class="preloader">
-        <div class="sk-spinner sk-spinner-rotating-plane"></div>
-    </div> -->
-    <!-- end preloader -->
-
-    <!-- home section container -->
-    <div id="home-section"></div>
+    <!-- Section containers: each is filled from its fragment by section-loader.js.
+         Page order is defined here and nowhere else. -->
+    <div data-section="sections/home.html"></div>
 
     <!-- start navigation -->
-    <nav class="navbar navbar-default navbar-fixed-top main-nav" role="navigation">
+    <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
         <div class="container">
             <div class="navbar-header">
                 <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="icon icon-bar"></span>
-                    <span class="icon icon-bar"></span>
-                    <span class="icon icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
                 </button>
                 <a href="https://jihochoi.github.io/" class="navbar-brand">Jiho Choi</a>
             </div>
@@ -110,29 +105,15 @@
     </nav>
     <!-- end navigation -->
 
-    <!-- about section container -->
-    <div id="about-section">
-        <section id="about">
-        </section>
-    </div>
+    <!-- Empty scroll anchor: the hero's down-chevron lands here -->
+    <section id="about"></section>
 
-    <!-- awards section container -->
-    <div id="awards-section"></div>
-
-    <!-- research section container -->
-    <div id="research-section"></div>
-
-    <!-- publications section container -->
-    <div id="publications-section"></div>
-
-    <!-- service section container -->
-    <div id="service-section"></div>
-
-    <!-- experience section container -->
-    <div id="experience-section"></div>
-
-    <!-- education section container -->
-    <div id="education-section"></div>
+    <div data-section="sections/awards.html"></div>
+    <div data-section="sections/research.html"></div>
+    <div data-section="sections/publications.html"></div>
+    <div data-section="sections/service.html"></div>
+    <div data-section="sections/experience.html"></div>
+    <div data-section="sections/education.html"></div>
 
     <!-- start footer -->
     <footer id="footer">
@@ -171,7 +152,6 @@
     <script src="assets/js/wow.min.js"></script>
     <script src="assets/js/custom.js"></script>
     <script src="assets/js/mouse-ripple.js"></script>
-    <script src="assets/js/data-manager.js"></script>
     <script src="assets/js/publications-renderer.js"></script>
     <script src="assets/js/section-loader.js"></script>
     <!-- Cloudflare Web Analytics -->

@@ -6,21 +6,27 @@
 /* ---------- Design Tokens ---------- */
 :root {
     --bg: #ffffff;
-    --bg-alt: #f5f5f7;              /* Apple section gray */
     --text: #1d1d1f;               /* primary text */
     --text-secondary: #515154;     /* body copy */
     --text-tertiary: #86868b;      /* meta / captions */
-    --accent: #1d905e;             /* green — links, button text/borders */
+
+    /* Accent green — every green tint derives from these */
+    --accent-rgb: 38, 153, 102;
+    --accent: #1d905e;             /* links, button text/borders */
     --accent-hover: #16794f;
-    --accent-soft: rgba(38, 153, 102, 0.15);
-    --btn-green-border: #6ac897;   /* slightly darker green border */
+    --accent-soft: rgba(var(--accent-rgb), 0.15);
+    --accent-tint: #c9edda;        /* chip hover fill */
+    --btn-green-border: #6ac897;   /* chip border green */
+
     --hairline: rgba(0, 0, 0, 0.08);
     --hairline-strong: rgba(0, 0, 0, 0.12);
-    --card-bg: #ffffff;
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
     --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
-    --radius: 18px;
-    --radius-sm: 12px;
+
+    /* Neumorphic frames (logos, publication thumbnails) */
+    --neu-dark: #d9dbe0;
+    --neu-dark-hover: #d1d4da;
+
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     --nav-h: 52px;
 }
@@ -32,7 +38,7 @@
 }
 
 html {
-    /* No CSS scroll-behavior: the singlePageNav JS library owns smooth scrolling.
+    /* No CSS scroll-behavior: custom.js (initMainNav) owns smooth scrolling.
        Having both caused a laggy double-animation on nav clicks. */
     scroll-padding-top: calc(var(--nav-h) + 12px);
 }
@@ -100,25 +106,25 @@ abbr[title] {
     text-decoration: none !important;
 }
 
-/* Section left-rail emoji marker */
-.col-md-2.templatemo-box {
-    font-size: 1.4em;
-    text-align: center;
-    line-height: 1.2;
-}
-
-/* Uniform section emoji: fixed line-box so spacing matches across sections */
-section .container > .row:first-child .col-md-2.templatemo-box {
+/* ---------- Section scaffolding (shared left rail) ---------- */
+/* Emoji marker: fixed line box so spacing matches across sections */
+.section-icon {
     font-size: 22px;
     line-height: 32px;
+    text-align: center;
 }
 
-/* ---------- Section Headings (left rail label) ---------- */
+/* Heading cell in the left rail */
+.section-label {
+    text-align: center;
+}
+
 .section-heading {
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--text);
+    margin: 0 0 8px;
 }
 
 /* Section heading accent underline */
@@ -211,15 +217,7 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     min-height: calc(100vh - var(--nav-h));
 }
 
-#home a {
-    color: var(--accent);
-}
-
-#home a:hover {
-    color: var(--accent-hover);
-}
-
-/* Soft light gradient hero backdrop (replaces cloud image) */
+/* Soft light gradient hero backdrop */
 .home-parallax-bg {
     position: absolute;
     top: -10%;
@@ -246,6 +244,18 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     align-items: center;
 }
 
+#home .overlay .container {
+    height: 100%;
+}
+
+#home .overlay .row {
+    margin: auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* Mouse light canvas */
 #home-ripple-canvas {
     position: absolute;
@@ -266,9 +276,11 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
     padding: 44px 52px;
+    margin: 40px auto;
     display: flex;
-    align-items: center;
-    gap: 40px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
 }
 
 .home-card-top {
@@ -306,7 +318,6 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 12px;
-    text-shadow: none;
     color: var(--text);
 }
 
@@ -318,10 +329,8 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     text-wrap: pretty;
 }
 
-#home p {
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 1.85em;
+.home-intro {
+    margin-bottom: 0;
 }
 
 .home-name-row {
@@ -346,6 +355,11 @@ section .container > .row:first-child .col-md-2.templatemo-box {
 }
 
 /* Hero action buttons — Apple pills */
+.home-actions {
+    text-align: center;
+    margin-top: 8px;
+}
+
 #home .home-card .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -390,7 +404,7 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     background: #fff;
     border-color: #4dbc89;
     color: #0f6b48 !important;
-    box-shadow: 0 4px 14px rgba(38, 153, 102, 0.16);
+    box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.16);
 }
 
 #home .home-card .home-cta:hover,
@@ -398,7 +412,7 @@ section .container > .row:first-child .col-md-2.templatemo-box {
     background: #eafaf2;
     border-color: #3bad79;
     color: #0a5d3f !important;
-    box-shadow: 0 6px 18px rgba(38, 153, 102, 0.22);
+    box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.22);
 }
 
 /* Down chevron */
@@ -433,17 +447,7 @@ section .container > .row:first-child .col-md-2.templatemo-box {
 #publications,
 #awards,
 #service {
-    padding-top: 24px;
-    padding-bottom: 24px;
-}
-
-/* Uniform section background (no alternating gray) */
-#education,
-#experience,
-#awards,
-#research,
-#publications,
-#service {
+    padding: 24px 0;
     background: var(--bg);
 }
 
@@ -464,27 +468,6 @@ section hr {
     display: none;
 }
 
-/* Remove the stray <br> after each section's (hidden) <hr> */
-section .row > br {
-    display: none;
-}
-
-section .row:first-child + .row,
-.section-heading {
-    margin-top: 0;
-}
-
-/* Left rail heading spacing */
-#education .section-heading,
-#experience .section-heading,
-#awards .section-heading,
-#research .section-heading,
-#publications .section-heading,
-#service .section-heading {
-    margin-top: 0;
-    margin-bottom: 8px;
-}
-
 /* ---------- Education / Experience entries ---------- */
 h3 .affiliation,
 h4 .affiliation {
@@ -499,21 +482,20 @@ h3 .location {
     letter-spacing: -0.01em;
 }
 
-#education h3,
-#experience h3 {
+/* Entry headings only — :where() keeps specificity at (1,0,1) so
+   .section-heading and .occupation margins stay in charge of themselves. */
+:is(#education, #experience) h3:where(:not(.section-heading)) {
     font-size: 16px;
     margin-top: 0;
     margin-bottom: 4px;
 }
 
-#education ul,
-#experience ul {
+:is(#education, #experience) ul {
     padding-left: 18px;
     margin-top: 8px;
 }
 
-#education li,
-#experience li {
+:is(#education, #experience) li {
     font-size: 13.5px;
     line-height: 1.7;
     color: var(--text-secondary);
@@ -549,21 +531,19 @@ h3 .location {
 }
 
 /* Spacing between entries */
-#education .row + .row,
-#experience .row + .row {
+:is(#education, #experience) .row + .row {
     padding-top: 14px;
     margin-top: 14px;
 }
 
 /* ...but the first content row (heading + first entry) must hug the emoji the
    same way every other section does — cancel the between-entry spacing on it. */
-#education .row:first-child + .row,
-#experience .row:first-child + .row {
+:is(#education, #experience) .row:first-child + .row {
     padding-top: 0;
     margin-top: 0;
 }
 
-/* ---------- Logo frame (replaces neumorphism) ---------- */
+/* ---------- Logo frames ---------- */
 .image-box {
     display: flex;
     justify-content: center;
@@ -577,7 +557,7 @@ h3 .location {
     background: #fff;
     border-radius: 12px;
     box-shadow:
-        8px 8px 16px #d9dbe0,
+        8px 8px 16px var(--neu-dark),
         -8px -8px 16px #ffffff;
     display: flex;
     justify-content: center;
@@ -589,35 +569,21 @@ h3 .location {
 .image-frame:hover {
     transform: translateY(-2px);
     box-shadow:
-        10px 10px 20px #d1d4da,
+        10px 10px 20px var(--neu-dark-hover),
         -10px -10px 20px #ffffff;
 }
 
+/* One rule sizes every logo: natural aspect ratio inside an 80px box,
+   centered by the frame's flexbox. */
 .image-frame img {
-    max-width: 80%;
-    max-height: 80%;
-    object-fit: contain;
-    border-radius: 4px;
-    background: transparent;
-}
-
-.image-frame img[alt="KAIST"],
-.image-frame img[alt="Seoul National University"],
-.image-frame img[alt="Purdue University"],
-.image-frame img[alt="Netmarble"],
-.image-frame img[alt="NAVER LABS"],
-.image-frame img[alt="FASOO"] {
-    width: 80px;
-    height: auto;
+    max-width: 80px;
     max-height: 80px;
+    border-radius: 4px;
 }
 
 /* ---------- Links (accent) ---------- */
 .link,
-#education a,
-#experience a,
-#publications a,
-#awards .link {
+:is(#education, #experience, #publications) a {
     color: var(--accent);
     text-decoration: none;
     border-bottom: 1px solid transparent;
@@ -625,19 +591,15 @@ h3 .location {
 }
 
 .link:hover,
-#education a:hover,
-#experience a:hover,
-#publications a:hover,
-#awards .link:hover {
+:is(#education, #experience, #publications) a:hover {
     color: var(--accent-hover);
-    border-bottom-color: rgba(38, 153, 102, 0.4);
+    border-bottom-color: rgba(var(--accent-rgb), 0.4);
 }
 
 /* ---------- Icon "chip" buttons (news, patents, slides, links) ---------- */
 .btn-info,
 .btn-warning,
-#experience .btn,
-#publications .btn {
+:is(#experience, #publications) .btn {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -656,15 +618,9 @@ h3 .location {
     transition: all 0.15s var(--ease);
 }
 
-.btn-info:hover,
-.btn-info:focus,
-.btn-warning:hover,
-.btn-warning:focus,
-#experience .btn:hover,
-#experience .btn:focus,
-#publications .btn:hover,
-#publications .btn:focus {
-    background: #c9edda !important;
+:is(.btn-info, .btn-warning):is(:hover, :focus),
+:is(#experience, #publications) .btn:is(:hover, :focus) {
+    background: var(--accent-tint) !important;
     border-color: var(--accent) !important;
     color: var(--accent-hover) !important;
     transform: translateY(-1px);
@@ -705,9 +661,7 @@ h3 .location {
 /* Inline link chips sit inside a text line — keep them within the line box so
    button rows share the exact same spacing as plain bullets. Applied uniformly
    across Awards / Experience / Education so every bullet keeps one rhythm. */
-#awards li .btn,
-#experience li .btn,
-#education li .btn {
+:is(#awards, #experience, #education) li .btn {
     padding: 2px 9px !important;
     margin: -2px 0 -2px 6px !important;
     line-height: 1.2 !important;
@@ -727,7 +681,6 @@ h3 .location {
 }
 
 /* ---------- Publications ---------- */
-
 #publications h3 {
     font-size: 18px;
     font-weight: 600;
@@ -746,7 +699,7 @@ h3 .location {
     background: #fff;
     border-radius: 10px;
     box-shadow:
-        6px 6px 14px #d9dbe0,
+        6px 6px 14px var(--neu-dark),
         -6px -6px 14px #ffffff;
     display: flex;
     justify-content: center;
@@ -758,7 +711,7 @@ h3 .location {
 
 .publication-image-frame:hover {
     box-shadow:
-        8px 8px 18px #d1d4da,
+        8px 8px 18px var(--neu-dark-hover),
         -8px -8px 18px #ffffff;
     transform: translateY(-2px);
 }
@@ -805,7 +758,7 @@ h3 .location {
 }
 
 .authors u {
-    background-color: rgba(38, 153, 102, 0.08);
+    background-color: rgba(var(--accent-rgb), 0.08);
     color: var(--text-secondary);
     font-weight: 600;
     padding: 1px 5px;
@@ -871,9 +824,7 @@ h3 .location {
 }
 
 /* Icon sizing */
-#experience .fa,
-#publications .fa,
-#awards .fa {
+:is(#experience, #publications, #awards) .fa {
     font-size: 12px;
 }
 
@@ -928,6 +879,13 @@ a.venue-chip:hover {
     transform: translateY(-1px);
 }
 
+.venue-note {
+    font-size: 11px;
+    color: #a07000;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
 .venue-chip--gold {
     background: #fff8e1;
     border-color: #ffe08a;
@@ -954,13 +912,6 @@ a.venue-chip--silver:hover {
 
 .venue-chip--silver .venue-note {
     color: #7a8699;
-}
-
-.venue-note {
-    font-size: 11px;
-    color: #a07000;
-    font-weight: 500;
-    opacity: 0.9;
 }
 
 /* ---------- Footer ---------- */
@@ -1051,35 +1002,35 @@ footer .copyright {
        overlay is flex on desktop (vertical centering); on mobile it must be
        block, else .container sizes to max-content and the card overflows. */
     #home .overlay {
-        display: block !important;
+        display: block;
     }
 
     #home .overlay .container {
-        width: 100% !important;
+        width: 100%;
     }
 
     #home .overlay .row {
-        display: block !important;
-        width: 100% !important;
-        margin: 0 !important;
+        display: block;
+        width: 100%;
+        margin: 0;
     }
 
     #home .overlay .row > [class*="col-"] {
-        width: 100% !important;
-        max-width: 100% !important;
-        float: none !important;
+        width: 100%;
+        max-width: 100%;
+        float: none;
     }
 
     #home .overlay .col-md-1 {
-        display: none !important;
+        display: none;
     }
 
     .home-card {
-        padding: 28px 24px !important;
-        margin: 24px auto !important;
-        gap: 24px;
+        padding: 28px 24px;
+        margin: 24px auto;
     }
 
+    /* Tighter button stacking on the wrapped action rows */
     #home .home-card .btn {
         margin-top: 4px;
         margin-right: 4px;
@@ -1119,7 +1070,6 @@ footer .copyright {
         text-align: center;
     }
 
-    #home p,
     .home-card p {
         font-size: 14px;
         line-height: 1.75em;
@@ -1131,8 +1081,7 @@ footer .copyright {
     #publications,
     #awards,
     #service {
-        padding-top: 48px;
-        padding-bottom: 48px;
+        padding: 48px 0;
     }
 
     #experience h4 {

@@ -1,124 +1,41 @@
 /**
- * 섹션 동적 로딩 스크립트
- * 각 섹션을 별도의 HTML 파일에서 로드합니다.
+ * Loads every <div data-section="..."> container's HTML fragment in parallel,
+ * then runs the initializers that need the sections present in the DOM.
+ * The container list lives in index.html only — add a section there.
  */
-
-class SectionLoader {
-    constructor() {
-        this.sections = [
-            { id: 'home-section', file: 'sections/home.html' },
-            { id: 'about-section', file: null }, // About 섹션은 비어있음
-            { id: 'education-section', file: 'sections/education.html' },
-            { id: 'experience-section', file: 'sections/experience.html' },
-            { id: 'awards-section', file: 'sections/awards.html' },
-            { id: 'research-section', file: 'sections/research.html' },
-            { id: 'publications-section', file: 'sections/publications.html' },
-            { id: 'service-section', file: 'sections/service.html' }
-        ];
-        this.loadedSections = new Set();
-    }
-
-    /**
-     * 모든 섹션을 로드합니다.
-     */
-    async loadAllSections() {
+(function () {
+    async function loadSection(container) {
+        const url = container.dataset.section;
         try {
-            // 병렬로 모든 섹션 로드
-            const loadPromises = this.sections.map(section => this.loadSection(section));
-            await Promise.all(loadPromises);
-            
-            // 모든 섹션이 로드된 후 초기화 작업 수행
-            this.initializeAfterLoad();
-            
-            console.log('모든 섹션이 성공적으로 로드되었습니다.');
+            const response = await fetch(url);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            container.innerHTML = await response.text();
         } catch (error) {
-            console.error('섹션 로딩 중 오류 발생:', error);
+            console.error(`Failed to load section ${url}:`, error);
         }
     }
 
-    /**
-     * 개별 섹션을 로드합니다.
-     */
-    async loadSection(section) {
-        if (!section.file) {
-            // About 섹션처럼 파일이 없는 경우 스킵
-            return;
-        }
+    async function initSections() {
+        const containers = document.querySelectorAll('[data-section]');
+        await Promise.all(Array.from(containers, loadSection));
 
-        try {
-            const response = await fetch(section.file);
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}: ${section.file}`);
-            }
-            
-            const html = await response.text();
-            const container = document.getElementById(section.id);
-            
-            if (container) {
-                container.innerHTML = html;
-                this.loadedSections.add(section.id);
-            } else {
-                console.warn(`컨테이너를 찾을 수 없습니다: ${section.id}`);
-            }
-        } catch (error) {
-            console.error(`섹션 로딩 실패 (${section.file}):`, error);
-        }
+        // Scroll animations for the freshly injected markup
+        if (typeof WOW !== 'undefined') new WOW().init();
+
+        // Publications render from JSON (needs #publications-container in DOM)
+        if (window.publicationsRenderer) await window.publicationsRenderer.init();
+
+        // Smooth scroll + scroll-spy nav (needs all anchor targets in DOM)
+        if (typeof window.initMainNav === 'function') window.initMainNav();
+
+        // Hero effects (need home.html injected)
+        if (typeof window.initHomeParallax === 'function') window.initHomeParallax();
+        if (typeof window.initMouseRipple === 'function') window.initMouseRipple();
     }
 
-    /**
-     * 모든 섹션이 로드된 후 초기화 작업을 수행합니다.
-     */
-    async initializeAfterLoad() {
-        // WOW.js 다시 초기화 (애니메이션 효과를 위해)
-        if (typeof WOW !== 'undefined') {
-            new WOW().init();
-        }
-
-        // Publications 렌더러 초기화 (JSON 기반 동적 렌더링)
-        if (window.publicationsRenderer) {
-            await window.publicationsRenderer.init();
-        }
-
-        // 스무스 스크롤 + 스크롤 스파이 네비게이션 초기화
-        // (모든 섹션이 DOM에 삽입된 후 실행되어야 앵커 타깃이 존재함)
-        if (typeof window.initMainNav === 'function') {
-            window.initMainNav();
-        }
-
-        // Home section parallax (must run after home.html is injected)
-        if (typeof window.initHomeParallax === 'function') {
-            window.initHomeParallax();
-        }
-
-        // Home section mouse ripple effect
-        if (typeof window.initMouseRipple === 'function') {
-            window.initMouseRipple();
-        }
-
-        console.log('초기화 작업이 완료되었습니다.');
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSections);
+    } else {
+        initSections();
     }
-
-    /**
-     * 특정 섹션만 다시 로드합니다.
-     */
-    async reloadSection(sectionId) {
-        const section = this.sections.find(s => s.id === sectionId);
-        if (section) {
-            await this.loadSection(section);
-            this.initializeAfterLoad();
-        }
-    }
-}
-
-// 전역 인스턴스 생성
-window.sectionLoader = new SectionLoader();
-
-// DOM이 준비되면 자동으로 섹션 로드 시작
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-        window.sectionLoader.loadAllSections();
-    });
-} else {
-    // 이미 로드된 경우 즉시 실행
-    window.sectionLoader.loadAllSections();
-}
+})();

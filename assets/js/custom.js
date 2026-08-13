@@ -7,13 +7,13 @@ $(function() {
   });
 });
 
+// Hero down-chevron: scroll to the first content anchor (#about), offset by
+// the nav. Delegated because the chevron is injected with home.html after load.
 $(document).on("click", "#down, #down a", function(e) {
   e.preventDefault();
   var navHeight = $(".navbar").outerHeight() || 70;
-  $([document.documentElement, document.body]).animate(
-    { scrollTop: $("#about").offset().top - navHeight },
-    400
-  );
+  var top = $("#about").offset().top - navHeight;
+  window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
 });
 
 // Main navigation: smooth-scroll on click + scroll-spy highlighting.

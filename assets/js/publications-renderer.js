@@ -1,27 +1,16 @@
 /**
- * Publications Renderer for Jiho Choi's Personal Website
- * Dynamically renders publications from JSON data
+ * Publications — fetches data/publications.json, renders the grouped list
+ * into #publications-container, and drives the All / Selected filter.
+ * Called from section-loader.js once the publications section is in the DOM.
  */
-
 class PublicationsRenderer {
-  constructor() {
-    this.container = null;
-    this.allPublications = [];
-    this.currentFilter = 'all';
-  }
-
-  /**
-   * Initialize the publications renderer
-   */
   async init() {
     this.container = document.getElementById('publications-container');
-    if (!this.container) {
-      console.error('Publications container not found');
-      return;
-    }
+    if (!this.container) return;
 
     try {
-      await this.loadAndRender();
+      const grouped = await this.loadGrouped();
+      this.render(grouped);
       this.initializeFilter();
     } catch (error) {
       console.error('Error initializing publications:', error);
@@ -30,48 +19,33 @@ class PublicationsRenderer {
   }
 
   /**
-   * Load publications data and render
+   * Load publications and group them by type, newest year first.
    */
-  async loadAndRender() {
-    const grouped = await window.dataManager.getPublicationsGrouped();
-    this.allPublications = [
-      ...grouped.preprints,
-      ...grouped.conferences,
-      ...grouped.journals
+  async loadGrouped() {
+    const response = await fetch('data/publications.json');
+    if (!response.ok) throw new Error(`Failed to load publications: ${response.status}`);
+    const { publications } = await response.json();
+
+    const ofType = type => publications
+      .filter(pub => pub.type === type)
+      .sort((a, b) => b.year - a.year);
+
+    return [
+      { title: 'Preprints', publications: ofType('preprint') },
+      { title: 'Refereed Conference Publications', publications: ofType('conference') },
+      { title: 'Journal Publications', publications: ofType('journal') }
     ];
-
-    this.render(grouped);
   }
 
-  /**
-   * Render all publications
-   */
-  render(grouped) {
-    let html = '';
-
-    // Preprints Section
-    if (grouped.preprints.length > 0) {
-      html += this.renderSection('Preprints', grouped.preprints);
-    }
-
-    // Conference Publications Section
-    if (grouped.conferences.length > 0) {
-      html += this.renderSection('Refereed Conference Publications', grouped.conferences);
-    }
-
-    // Journal Publications Section
-    if (grouped.journals.length > 0) {
-      html += this.renderSection('Journal Publications', grouped.journals);
-    }
-
-    this.container.innerHTML = html;
+  render(groups) {
+    this.container.innerHTML = groups
+      .filter(group => group.publications.length > 0)
+      .map(group => this.renderSection(group.title, group.publications))
+      .join('');
   }
 
-  /**
-   * Render a section of publications
-   */
   renderSection(title, publications) {
-    let html = `
+    return `
       <div class="row">
         <div class="col-md-12">
           <br>
@@ -79,36 +53,23 @@ class PublicationsRenderer {
           <br>
         </div>
       </div>
+      ${publications.map(pub => this.renderPublication(pub)).join('')}
     `;
-
-    publications.forEach(pub => {
-      html += this.renderPublication(pub);
-    });
-
-    return html;
   }
 
-  /**
-   * Render a single publication
-   */
   renderPublication(pub) {
-    const selectedClass = pub.selected ? 'selected' : '';
-    const authors = this.formatAuthors(pub.authors);
-    const venue = this.formatVenue(pub);
-    const links = this.renderLinks(pub);
-
     return `
-      <div class="row publication-row ${selectedClass}" data-id="${pub.id}">
-        <div class="col-md-3 wow fadeInUp templatemo-box image-box" data-wow-delay="0.1s">
+      <div class="row publication-row ${pub.selected ? 'selected' : ''}" data-id="${pub.id}">
+        <div class="col-md-3 image-box wow fadeInUp" data-wow-delay="0.1s">
           <div class="publication-image-frame">
             <img src="${pub.image}" alt="${pub.title}" class="publication-image" />
           </div>
         </div>
-        <div class="col-md-9 wow fadeInUp templatemo-box" data-wow-delay="0.1s">
+        <div class="col-md-9 wow fadeInUp" data-wow-delay="0.1s">
           <div class="publication-content">
             <h4>${pub.highlight ? `<span class="highlight-text">${pub.title}</span>` : pub.title}</h4>
-            <p class="authors">${authors}</p>
-            <p class="venue">${venue}${links}</p>
+            <p class="authors">${this.formatAuthors(pub.authors)}</p>
+            <p class="venue">${this.formatVenue(pub)}${this.renderLinks(pub)}</p>
             ${pub.award ? `<p class="publication-award">🏆 ${pub.award}</p>` : ''}
           </div>
         </div>
@@ -117,32 +78,21 @@ class PublicationsRenderer {
   }
 
   /**
-   * Format authors with underline for "Jiho Choi"
+   * Highlight "Jiho Choi" in the author list.
    */
   formatAuthors(authors) {
-    return authors.map(author => {
-      if (author.includes('Jiho Choi')) {
-        return author.replace('Jiho Choi', '<u>Jiho Choi</u>');
-      }
-      return author;
-    }).join(', ');
+    return authors
+      .map(author => author.replace('Jiho Choi', '<u>Jiho Choi</u>'))
+      .join(', ');
   }
 
   /**
-   * Format venue display
+   * "<b>VENUE YEAR</b>" — venue_detail joins the bold part ("Findings"),
+   * unless parenthesized ("(SCIE)"), which stays plain after it.
    */
   formatVenue(pub) {
-    let venue = `<b>${pub.venue}`;
-    
-    // Preprint인 경우 연도.월 형식으로 표시
-    if (pub.type === 'preprint' && pub.month) {
-      venue += ` ${pub.year}.${String(pub.month).padStart(2, '0')}</b>`;
-    } else {
-      venue += ` ${pub.year}</b>`;
-    }
-    
-    // venue_detail: 괄호로 시작하면 bold 없이, 아니면 bold 처리
-    // 'Findings' → bold 처리, '(SCIE)' → bold 없이 처리
+    let venue = `<b>${pub.venue} ${pub.year}</b>`;
+
     if (pub.venue_detail) {
       if (pub.venue_detail.startsWith('(')) {
         venue += ` ${pub.venue_detail}`;
@@ -150,7 +100,7 @@ class PublicationsRenderer {
         venue = venue.replace('</b>', ` ${pub.venue_detail}</b>`);
       }
     }
-    
+
     if (pub.acceptance_rate) {
       venue += ` (Acceptance Rate: ${pub.acceptance_rate})`;
     }
@@ -158,9 +108,6 @@ class PublicationsRenderer {
     return venue;
   }
 
-  /**
-   * Render publication links (PDF, GitHub, etc.)
-   */
   renderLinks(pub) {
     let links = '';
 
@@ -173,12 +120,13 @@ class PublicationsRenderer {
     }
 
     if (pub.code_url) {
+      const repo = (pub.code_url.match(/github\.com\/([^\/]+\/[^\/]+)/) || [])[1] || '';
       links += `
         <a class="btn btn-warning btn-sm" target="_blank" href="${pub.code_url}">
           <i class="fa fa-github"></i>
         </a>
         <a class="pub-stars" target="_blank" href="${pub.code_url}">
-          <img src="https://img.shields.io/github/stars/${this.extractGitHubRepo(pub.code_url)}?style=social&amp;label=Stars&amp;cacheSeconds=43200" alt="">
+          <img src="https://img.shields.io/github/stars/${repo}?style=social&amp;label=Stars&amp;cacheSeconds=43200" alt="">
         </a>
       `;
     }
@@ -186,80 +134,39 @@ class PublicationsRenderer {
     return links;
   }
 
-  /**
-   * Extract GitHub repo path from URL
-   */
-  extractGitHubRepo(url) {
-    const match = url.match(/github\.com\/([^\/]+\/[^\/]+)/);
-    return match ? match[1] : '';
-  }
-
-  /**
-   * Initialize filter functionality
-   */
   initializeFilter() {
     const filterButtons = document.querySelectorAll('.btn-pub-filter');
-    
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        // Update active state
-        filterButtons.forEach(b => {
-          b.classList.remove('active', 'btn-primary');
-          b.classList.add('btn-default');
-        });
-        e.target.classList.add('active', 'btn-primary');
-        e.target.classList.remove('btn-default');
 
-        // Apply filter
-        const mode = e.target.dataset.filter;
-        this.applyFilter(mode);
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', event => {
+        filterButtons.forEach(other => {
+          other.classList.remove('active', 'btn-primary');
+          other.classList.add('btn-default');
+        });
+        event.target.classList.add('active', 'btn-primary');
+        event.target.classList.remove('btn-default');
+
+        this.applyFilter(event.target.dataset.filter);
       });
     });
   }
 
-  /**
-   * Apply filter to publications
-   */
   applyFilter(mode) {
-    this.currentFilter = mode;
-    const rows = document.querySelectorAll('#publications .publication-row');
-
-    rows.forEach(row => {
-      if (mode === 'selected') {
-        row.style.display = row.classList.contains('selected') ? '' : 'none';
-      } else {
-        row.style.display = '';
-      }
+    document.querySelectorAll('#publications .publication-row').forEach(row => {
+      row.style.display =
+        mode === 'selected' && !row.classList.contains('selected') ? 'none' : '';
     });
   }
 
-  /**
-   * Show error message
-   */
   showError() {
-    if (this.container) {
-      this.container.innerHTML = `
-        <div class="row">
-          <div class="col-md-12">
-            <p class="text-danger">Publications 데이터를 불러오는데 실패했습니다. 페이지를 새로고침해 주세요.</p>
-          </div>
+    this.container.innerHTML = `
+      <div class="row">
+        <div class="col-md-12">
+          <p class="text-danger">Publications 데이터를 불러오는데 실패했습니다. 페이지를 새로고침해 주세요.</p>
         </div>
-      `;
-    }
-  }
-
-  /**
-   * Refresh publications data
-   */
-  async refresh() {
-    window.dataManager.clearCache();
-    await this.loadAndRender();
-    this.applyFilter(this.currentFilter);
+      </div>
+    `;
   }
 }
 
-// Create global instance
 window.publicationsRenderer = new PublicationsRenderer();
-
-// Auto-initialize when publications section is loaded
-// This will be called from section-loader.js after the section is loaded
