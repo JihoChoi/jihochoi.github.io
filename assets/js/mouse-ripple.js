@@ -62,19 +62,21 @@ window.initMouseRipple = function () {
         if (alpha >= 0.005) {
             const a = alpha;
 
-            const R1 = Math.min(W, H) * 0.55;
+            // Wide, soft blue halo (matches the blue top-left of the hero bg)
+            const R1 = Math.min(W, H) * 0.62;
             const g1 = ctx.createRadialGradient(far.x, far.y, 0, far.x, far.y, R1);
-            g1.addColorStop(0,   `rgba(255, 255, 255, ${(0.07 * a).toFixed(3)})`);
-            g1.addColorStop(0.4, `rgba(40,  167, 233, ${(0.04 * a).toFixed(3)})`);
-            g1.addColorStop(1,   'rgba(40, 167, 233, 0)');
+            g1.addColorStop(0,   `rgba(84,  152, 255, ${(0.26 * a).toFixed(3)})`);
+            g1.addColorStop(0.45, `rgba(120, 180, 250, ${(0.12 * a).toFixed(3)})`);
+            g1.addColorStop(1,   'rgba(120, 180, 250, 0)');
             ctx.fillStyle = g1;
             ctx.fillRect(0, 0, W, H);
 
-            const R2 = Math.min(W, H) * 0.28;
+            // Tighter aqua-green inner bloom (matches the green bottom-right of the bg)
+            const R2 = Math.min(W, H) * 0.32;
             const g2 = ctx.createRadialGradient(near.x, near.y, 0, near.x, near.y, R2);
-            g2.addColorStop(0,   `rgba(255, 255, 255, ${(0.10 * a).toFixed(3)})`);
-            g2.addColorStop(0.5, `rgba(180, 220, 255, ${(0.05 * a).toFixed(3)})`);
-            g2.addColorStop(1,   'rgba(180, 220, 255, 0)');
+            g2.addColorStop(0,   `rgba(74,  202, 160, ${(0.26 * a).toFixed(3)})`);
+            g2.addColorStop(0.5, `rgba(120, 214, 178, ${(0.12 * a).toFixed(3)})`);
+            g2.addColorStop(1,   'rgba(120, 214, 178, 0)');
             ctx.fillStyle = g2;
             ctx.fillRect(0, 0, W, H);
         }

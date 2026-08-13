@@ -167,7 +167,7 @@ class PublicationsRenderer {
     if (pub.pdf_url) {
       links += `
         <a class="btn btn-warning btn-sm" target="_blank" href="${pub.pdf_url}">
-          <i class="fa fa-link"></i>
+          <i class="fa fa-file-text-o"></i>
         </a>
       `;
     }
@@ -177,7 +177,7 @@ class PublicationsRenderer {
         <a class="btn btn-warning btn-sm" target="_blank" href="${pub.code_url}">
           <i class="fa fa-github"></i>
         </a>
-        <a href="${pub.code_url}">
+        <a class="pub-stars" target="_blank" href="${pub.code_url}">
           <img src="https://img.shields.io/github/stars/${this.extractGitHubRepo(pub.code_url)}?style=social&amp;label=Stars&amp;cacheSeconds=43200" alt="">
         </a>
       `;

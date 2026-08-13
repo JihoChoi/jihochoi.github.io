@@ -90,7 +90,7 @@ class SectionLoader {
             $('.navbar-nav').singlePageNav({
                 offset: navHeight,
                 filter: ':not(.external)',
-                speed: 500,
+                speed: 400,
                 currentClass: 'current',
                 easing: 'swing',
                 updateHash: true
