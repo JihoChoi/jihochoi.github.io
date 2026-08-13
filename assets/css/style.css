@@ -1069,6 +1069,12 @@ footer .copyright {
         margin-right: 4px;
     }
 
+    /* The tall stacked hero card reaches the bottom of the viewport, so the
+       absolutely-positioned scroll chevron would overlap its buttons. Hide it. */
+    #home #down {
+        display: none;
+    }
+
     .home-card-top {
         flex-direction: column-reverse;
         gap: 22px;
