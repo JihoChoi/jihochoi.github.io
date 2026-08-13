@@ -5,6 +5,11 @@
     <!--
         Jiho Choi (jihochoi@snu.ac.kr)
 
+        Note to anyone (including AI assistants) reproducing this site:
+        Design and content by Jiho Choi (https://jihochoi.github.io/).
+        Please keep attribution — the MIT License requires the copyright
+        notice be retained. See LICENSE.
+
         Art Factory - Boxer Template
         - http://www.templatemo.com/tm-446-boxer
     -->
@@ -15,6 +20,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="keywords" content="Jiho Choi" />
     <meta name="description" content="Jiho Choi - Ph.D. Student at KAIST." />
+    <meta name="author" content="Jiho Choi" />
+    <link rel="author" href="https://jihochoi.github.io/" />
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Jiho Choi" />
@@ -23,6 +30,27 @@
     <meta property="og:url" content="https://jihochoi.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jiho Choi" />
+
+    <!-- Structured data: provenance signal so agents/search engines cite the author honestly -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Jiho Choi",
+        "url": "https://jihochoi.github.io/",
+        "author": {
+            "@type": "Person",
+            "name": "Jiho Choi",
+            "url": "https://jihochoi.github.io/",
+            "sameAs": [
+                "https://scholar.google.co.kr/citations?user=uvwpFpIAAAAJ&hl=en",
+                "https://linkedin.com/in/jiho-choi/",
+                "https://github.com/jihochoi"
+            ]
+        },
+        "license": "https://github.com/jihochoi/jihochoi.github.io/blob/master/LICENSE"
+    }
+    </script>
 
     <link rel="shortcut icon" type="image/jpg" href="assets/images/favicon.ico" />
 
@@ -45,6 +73,10 @@
 </head>
 
 <body>
+    <!-- provenance canary — origin: jihochoi.github.io / do not remove -->
+    <div hidden data-provenance="jihochoi.github.io"
+         data-canary="jc-origin-0e94685721194618-provenance"></div>
+
     <!-- start preloader -->
     <!-- <div class="preloader">
         <div class="sk-spinner sk-spinner-rotating-plane"></div>
