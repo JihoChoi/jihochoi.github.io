@@ -703,8 +703,11 @@ h3 .location {
 }
 
 /* Inline link chips sit inside a text line — keep them within the line box so
-   button rows share the exact same spacing as plain bullets. */
-#awards li .btn {
+   button rows share the exact same spacing as plain bullets. Applied uniformly
+   across Awards / Experience / Education so every bullet keeps one rhythm. */
+#awards li .btn,
+#experience li .btn,
+#education li .btn {
     padding: 2px 9px !important;
     margin: -2px 0 -2px 6px !important;
     line-height: 1.2 !important;
@@ -861,7 +864,7 @@ h3 .location {
 }
 
 #publications .btn-group .btn-pub-filter.active {
-    background: #fff !important;
+    background: var(--accent-soft) !important;
     border-color: var(--accent) !important;
     color: var(--accent) !important;
     font-weight: 600 !important;
@@ -998,6 +1001,19 @@ footer .social li a:hover {
     background: var(--accent);
     border-color: var(--accent);
     transform: translateY(-2px);
+}
+
+/* Google Scholar mark (Font Awesome 4 has no scholar glyph).
+   The shape lives in assets/images/google-scholar.svg and is pulled in as a
+   mask so it still tracks the link color / hover state like a font icon. */
+.scholar-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    -webkit-mask: url("../images/google-scholar.svg") center / contain no-repeat;
+    mask: url("../images/google-scholar.svg") center / contain no-repeat;
 }
 
 footer .copyright {

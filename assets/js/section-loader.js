@@ -79,22 +79,10 @@ class SectionLoader {
             await window.publicationsRenderer.init();
         }
 
-        // 스무스 스크롤 네비게이션 다시 초기화
-        if (typeof jQuery !== 'undefined' && jQuery.fn.singlePageNav) {
-            const $ = jQuery;
-            const navHeight = $('.navbar').outerHeight() || 70;
-            // 중복 바인딩 방지: 기존 핸들러 비활성화 후 재초기화
-            $('.navbar-nav a').off('click.singlePageNav');
-            $(window).off('scroll.singlePageNav');
-
-            $('.navbar-nav').singlePageNav({
-                offset: navHeight,
-                filter: ':not(.external)',
-                speed: 400,
-                currentClass: 'current',
-                easing: 'swing',
-                updateHash: true
-            });
+        // 스무스 스크롤 + 스크롤 스파이 네비게이션 초기화
+        // (모든 섹션이 DOM에 삽입된 후 실행되어야 앵커 타깃이 존재함)
+        if (typeof window.initMainNav === 'function') {
+            window.initMainNav();
         }
 
         // Home section parallax (must run after home.html is injected)
