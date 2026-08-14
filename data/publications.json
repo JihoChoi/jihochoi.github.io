@@ -13,6 +13,7 @@
       "highlight": "(선택) 제목 강조 표시 - true | false",
       "venue_detail": "(선택) 연도 뒤에 표시될 추가 정보 - 예: 'Findings', '(Applied Data Science Track)', '(SCIE)'",
       "acceptance_rate": "(선택) 합격률 - 예: '22.1% (≈ 2,878 / 13,008)'",
+      "acceptance_rate_detail": "(선택) 합격률 상세 - 기록용 (렌더링에는 미사용), 예: '39.5% (≈ (1,811 + 1,418) / 8,174) (Main + Findings)'",
       "image": "(선택) 썸네일 이미지 경로 - 예: 'assets/images/publications/2025_CVPR.png'",
       "pdf_url": "(선택) 논문 링크",
       "code_url": "(선택) GitHub 코드 링크",

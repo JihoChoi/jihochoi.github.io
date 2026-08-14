@@ -475,7 +475,8 @@ h4 .affiliation {
     color: var(--text);
 }
 
-h3 .location {
+h3 .location,
+h4 .location {
     font-weight: 400;
     font-size: 14px;
     color: var(--text-tertiary);
@@ -513,14 +514,19 @@ h3 .location {
 
 #experience h4 {
     font-size: 16px;
+    margin-bottom: 2px;
+}
+
+#experience .occupation,
+#education .edu-header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: 12px;
-    margin-bottom: 2px;
 }
 
-#experience h4 .exp-date {
+#experience .occupation .exp-date,
+#education .edu-header .exp-date {
     margin-left: auto;
     white-space: nowrap;
     text-align: right;
@@ -1084,11 +1090,13 @@ footer .copyright {
         padding: 48px 0;
     }
 
-    #experience h4 {
+    #experience .occupation,
+    #education .edu-header {
         column-gap: 6px;
     }
 
-    #experience h4 .exp-date {
+    #experience .occupation .exp-date,
+    #education .edu-header .exp-date {
         margin-left: 0;
         width: 100%;
         text-align: left;
