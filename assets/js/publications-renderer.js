@@ -114,7 +114,7 @@ class PublicationsRenderer {
     if (pub.pdf_url) {
       links += `
         <a class="btn btn-warning btn-sm" target="_blank" href="${pub.pdf_url}">
-          <i class="fa fa-file-text-o"></i>
+          <i class="fa-regular fa-file-lines"></i>
         </a>
       `;
     }
@@ -123,7 +123,7 @@ class PublicationsRenderer {
       const repo = (pub.code_url.match(/github\.com\/([^\/]+\/[^\/]+)/) || [])[1] || '';
       links += `
         <a class="btn btn-warning btn-sm" target="_blank" href="${pub.code_url}">
-          <i class="fa fa-github"></i>
+          <i class="fa-brands fa-github"></i>
         </a>
         <a class="pub-stars" target="_blank" href="${pub.code_url}">
           <img src="https://img.shields.io/github/stars/${repo}?style=social&amp;label=Stars&amp;cacheSeconds=43200" alt="">
