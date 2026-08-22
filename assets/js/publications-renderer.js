@@ -60,12 +60,12 @@ class PublicationsRenderer {
   renderPublication(pub) {
     return `
       <div class="row publication-row ${pub.selected ? 'selected' : ''}" data-id="${pub.id}">
-        <div class="col-md-3 image-box wow fadeInUp" data-wow-delay="0.1s">
+        <div class="col-md-3 image-box">
           <div class="publication-image-frame">
             <img src="${pub.image}" alt="${pub.title}" class="publication-image" />
           </div>
         </div>
-        <div class="col-md-9 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="col-md-9">
           <div class="publication-content">
             <h4>${pub.highlight ? `<span class="highlight-text">${pub.title}</span>` : pub.title}</h4>
             <p class="authors">${this.formatAuthors(pub.authors)}</p>

@@ -19,9 +19,6 @@
         const containers = document.querySelectorAll('[data-section]');
         await Promise.all(Array.from(containers, loadSection));
 
-        // Scroll animations for the freshly injected markup
-        if (typeof WOW !== 'undefined') new WOW().init();
-
         // Publications render from JSON (needs #publications-container in DOM)
         if (window.publicationsRenderer) await window.publicationsRenderer.init();
 
