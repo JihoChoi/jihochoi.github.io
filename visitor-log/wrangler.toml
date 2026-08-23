@@ -1,0 +1,16 @@
+name = "visitor-log"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# workers.dev 서브도메인으로 노출 (visitor-log.<account>.workers.dev)
+workers_dev = true
+
+# KV 네임스페이스 바인딩.
+# id 는 `npx wrangler kv namespace list` 로 확인해서 채워넣기.
+[[kv_namespaces]]
+binding = "VISITOR_LOGS"
+id = "04c538926159435da2b26670cc3a94c2"
+
+# ADMIN_TOKEN 은 시크릿이라 여기 두지 않는다.
+#   npx wrangler secret put ADMIN_TOKEN
+# 로 등록하며, 배포해도 기존 시크릿은 유지된다.
