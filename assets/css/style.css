@@ -734,6 +734,46 @@ h4 .location {
     transform: scale(1.04);
 }
 
+/* Hover zoom: an enlarged copy of the thumbnail that grows out of it.
+   publications-renderer.js sizes and places it, and sets --zoom-from (the
+   start transform that lays it exactly over the thumbnail). */
+.pub-zoom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1020;                  /* above content, under the navbar */
+    padding: 12px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px var(--hairline),
+        0 24px 64px rgba(0, 0, 0, 0.16),
+        0 8px 24px rgba(0, 0, 0, 0.08);
+    pointer-events: none;           /* hover stays with the thumbnail */
+    transform-origin: 0 0;
+    transform: var(--zoom-from);
+    opacity: 0;
+}
+
+.pub-zoom.is-open {
+    transform: none;
+    opacity: 1;
+    transition: transform 0.35s var(--ease), opacity 0.2s var(--ease);
+}
+
+.pub-zoom.is-closing {
+    transition: transform 0.2s var(--ease), opacity 0.15s var(--ease);
+}
+
+.pub-zoom img {
+    display: block;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pub-zoom { transform: none; }  /* fade only */
+}
+
 .publication-content {
     padding-left: 20px;
 }
