@@ -22,6 +22,28 @@
   },
   "publications": [
     {
+      "id": "P6",
+      "title": "Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections",
+      "authors": ["Jiho Choi", "Vijay Kumar B G", "Sparsh Garg", "Hyunjung Shim", "Manmohan Chandraker", "Abhishek Aich"],
+      "venue": "Preprint",
+      "year": 2026,
+      "month": 11,
+      "type": "preprint",
+      "selected": true,
+      "image": "assets/images/publications/2026_11_Preprint_A.png"
+    },
+    {
+      "id": "P5",
+      "title": "From Knowing to Judging Temporal Relations in Video LLM-as-a-Judge via Self-Generated Comparisons",
+      "authors": ["Jiho Choi", "Inha Kang", "Seojeong Park", "Seungjun Yu", "Hyunjung Shim"],
+      "venue": "Preprint",
+      "year": 2026,
+      "month": 11,
+      "type": "preprint",
+      "selected": true,
+      "image": "assets/images/publications/2026_11_Preprint_B.png"
+    },
+    {
       "id": "C18",
       "title": "Dense Reward for Multi-View 3D Reasoning with Global Maps and Local Views",
       "authors": ["Jiho Choi*", "Seonho Lee*", "Seojeong Park", "Hyunjung Shim"],
