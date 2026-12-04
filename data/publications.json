@@ -8,7 +8,7 @@
       "venue": "(필수) 학회/저널명 - 예: CVPR, NeurIPS, IEEE TPAMI, arXiv",
       "year": "(필수) 출판 연도",
       "type": "(필수) 유형 - 'preprint' | 'conference' | 'journal'",
-      "month": "(선택) 월 - preprint인 경우 연도.월 형식 표시용 (1-12)",
+      "month": "(선택) 월 (1-12) - preprint는 'arXiv 2026.11'처럼 연도.월로 표시됨",
       "selected": "(선택) Selected 필터 표시 여부 - true | false",
       "highlight": "(선택) 제목 강조 표시 - true | false",
       "venue_detail": "(선택) 연도 뒤에 표시될 추가 정보 - 예: 'Findings', '(Applied Data Science Track)', '(SCIE)'",
@@ -22,7 +22,7 @@
   },
   "publications": [
     {
-      "id": "P6",
+      "id": "P2",
       "title": "Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections",
       "authors": ["Jiho Choi", "Vijay Kumar B G", "Sparsh Garg", "Hyunjung Shim", "Manmohan Chandraker", "Abhishek Aich"],
       "venue": "Preprint",
@@ -33,15 +33,16 @@
       "image": "assets/images/publications/2026_11_Preprint_A.png"
     },
     {
-      "id": "P5",
+      "id": "P1",
       "title": "From Knowing to Judging Temporal Relations in Video LLM-as-a-Judge via Self-Generated Comparisons",
       "authors": ["Jiho Choi", "Inha Kang", "Seojeong Park", "Seungjun Yu", "Hyunjung Shim"],
-      "venue": "Preprint",
+      "venue": "arXiv",
       "year": 2026,
       "month": 11,
       "type": "preprint",
       "selected": true,
-      "image": "assets/images/publications/2026_11_Preprint_B.png"
+      "image": "assets/images/publications/2026_11_Preprint_B.png",
+      "pdf_url": "https://arxiv.org/abs/2611.41711"
     },
     {
       "id": "C18",

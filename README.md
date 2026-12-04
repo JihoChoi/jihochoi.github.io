@@ -1,19 +1,42 @@
-## Jiho's Web
+# jihochoi.github.io
 
-🏡 Jiho's Personal Website
+Personal academic website of Jiho Choi — <https://jihochoi.github.io/>
 
-### Overview
-- TBU
+A static site served by GitHub Pages (no build step).
 
-### Structure
-- TBU
+## Structure
 
-### References
-- TemplateMo
-- https://fontawesome.com/v4.7.0/icons/
-- https://favicon.io/favicon-generator/
-- Projects
-    - Tetris
-        - jstris.jezevec10.com
-        - https://github.com/meth-meth-method/tetris
+| Path | Contents |
+| --- | --- |
+| `index.html` | Page shell: head/meta, navbar, footer, and the section order |
+| `sections/*.html` | One HTML fragment per section, loaded by `section-loader.js` |
+| `data/publications.json` | Publication list (schema documented in the file's `_schema`) |
+| `assets/js/publications-renderer.js` | Renders publications from the JSON, All / Selected filter, thumbnail zoom |
+| `assets/js/section-loader.js` | Fetches section fragments, then runs the page initializers |
+| `assets/cv/JihoChoi_CV.pdf` | CV, compiled from the separate LaTeX CV repo (Overleaf) |
+| `assets/images/publications/` | Publication thumbnails |
+| `visitor-log/` | Cloudflare Worker for visitor logging (deployed separately) |
 
+## Updating
+
+- **Publication**: add an entry to `data/publications.json` and a thumbnail to
+  `assets/images/publications/`.
+- **CV**: recompile the LaTeX CV on Overleaf and replace `assets/cv/JihoChoi_CV.pdf`.
+- **Section**: edit its fragment in `sections/`. To add one, add a
+  `<div data-section="sections/....html">` container in `index.html`.
+
+## Local preview
+
+Sections and publications are loaded with `fetch`, so open the site through a
+local server rather than `file://`:
+
+```sh
+python3 -m http.server 8000
+# → http://localhost:8000/
+```
+
+## References
+
+- Template: [TemplateMo Boxer](http://www.templatemo.com/tm-446-boxer)
+- Icons: [Font Awesome](https://fontawesome.com/)
+- Favicon: [favicon.io](https://favicon.io/favicon-generator/)

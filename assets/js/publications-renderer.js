@@ -91,9 +91,13 @@ class PublicationsRenderer {
   /**
    * "<b>VENUE YEAR</b>" — venue_detail joins the bold part ("Findings"),
    * unless parenthesized ("(SCIE)"), which stays plain after it.
+   * Preprints carry the month as in the CV: "arXiv 2026.11".
    */
   formatVenue(pub) {
-    let venue = `<b>${pub.venue} ${pub.year}</b>`;
+    const date = pub.type === 'preprint' && pub.month
+      ? `${pub.year}.${String(pub.month).padStart(2, '0')}`
+      : pub.year;
+    let venue = `<b>${pub.venue} ${date}</b>`;
 
     if (pub.venue_detail) {
       if (pub.venue_detail.startsWith('(')) {
@@ -260,7 +264,7 @@ class PublicationsRenderer {
     this.container.innerHTML = `
       <div class="row">
         <div class="col-md-12">
-          <p class="text-danger">Publications 데이터를 불러오는데 실패했습니다. 페이지를 새로고침해 주세요.</p>
+          <p class="text-danger">Failed to load publications. Please refresh the page.</p>
         </div>
       </div>
     `;
