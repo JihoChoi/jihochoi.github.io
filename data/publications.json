@@ -22,6 +22,18 @@
   },
   "publications": [
     {
+      "id": "P3",
+      "title": "Rigging Verified Rigid Units via Latent Motion-Grounded Kinematics for Single-Image Articulated Object Generation",
+      "authors": ["Suin Lee", "Jiho Choi", "Seojeong Park", "Inha Kang", "Hyunjung Shim"],
+      "venue": "arXiv",
+      "year": 2026,
+      "month": 12,
+      "type": "preprint",
+      "selected": false,
+      "image": "assets/images/publications/2026_12_Preprint_C.png",
+      "pdf_url": "https://arxiv.org/abs/2612.08693"
+    },
+    {
       "id": "P2",
       "title": "Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections",
       "authors": ["Jiho Choi", "Vijay Kumar B G", "Sparsh Garg", "Hyunjung Shim", "Manmohan Chandraker", "Abhishek Aich"],
