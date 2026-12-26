@@ -13,7 +13,7 @@ A static site served by GitHub Pages (no build step).
 | `data/publications.json` | Publication list (schema documented in the file's `_schema`) |
 | `assets/js/publications-renderer.js` | Renders publications from the JSON, All / Selected filter, thumbnail zoom |
 | `assets/js/section-loader.js` | Fetches section fragments, then runs the page initializers |
-| `assets/cv/JihoChoi_CV.pdf` | CV, compiled from the separate LaTeX CV repo (Overleaf) |
+| `assets/cv/JihoChoi_CV_YYYY_MM.pdf` | CV, named by the month of its last update; compiled from the separate LaTeX CV repo (Overleaf) |
 | `assets/images/publications/` | Publication thumbnails |
 | `visitor-log/` | Cloudflare Worker for visitor logging (deployed separately) |
 
@@ -21,7 +21,9 @@ A static site served by GitHub Pages (no build step).
 
 - **Publication**: add an entry to `data/publications.json` and a thumbnail to
   `assets/images/publications/`.
-- **CV**: recompile the LaTeX CV on Overleaf and replace `assets/cv/JihoChoi_CV.pdf`.
+- **CV**: recompile the LaTeX CV on Overleaf, save it as
+  `assets/cv/JihoChoi_CV_YYYY_MM.pdf` (e.g. `JihoChoi_CV_2026_12.pdf`), delete the
+  previous one, and update the CV link in `sections/home.html`.
 - **Section**: edit its fragment in `sections/`. To add one, add a
   `<div data-section="sections/....html">` container in `index.html`.
 

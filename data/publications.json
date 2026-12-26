@@ -37,12 +37,13 @@
       "id": "P2",
       "title": "Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections",
       "authors": ["Jiho Choi", "Vijay Kumar B G", "Sparsh Garg", "Hyunjung Shim", "Manmohan Chandraker", "Abhishek Aich"],
-      "venue": "Preprint",
+      "venue": "arXiv",
       "year": 2026,
-      "month": 11,
+      "month": 12,
       "type": "preprint",
       "selected": true,
-      "image": "assets/images/publications/2026_11_Preprint_A.png"
+      "image": "assets/images/publications/2026_11_Preprint_A.png",
+      "pdf_url": "https://arxiv.org/abs/2612.41273"
     },
     {
       "id": "P1",
